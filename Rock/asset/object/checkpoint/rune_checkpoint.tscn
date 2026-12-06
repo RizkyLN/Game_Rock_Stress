@@ -1,0 +1,39 @@
+[gd_scene format=3 uid="uid://bk8fdom0i5dw5"]
+
+[ext_resource type="Script" uid="uid://ca05f5t1otwww" path="res://Rock/asset/object/checkpoint/rune_checkpoint.gd" id="1_a0c8e"]
+[ext_resource type="Texture2D" uid="uid://dx6w0xuhq1hqp" path="res://Rock/asset/object/TX Props with Shadow.png" id="1_urkc5"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_a0c8e"]
+radius = 36.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_p18l8"]
+size = Vector2(24, 10)
+
+[node name="rune_checkpoint" type="Area2D" unique_id=420601662]
+collision_layer = 0
+script = ExtResource("1_a0c8e")
+stone = 2
+
+[node name="base_rune" type="Sprite2D" parent="." unique_id=1750250106]
+position = Vector2(-13, -38)
+texture = ExtResource("1_urkc5")
+centered = false
+region_enabled = true
+region_rect = Rect2(227, 183, 31, 38)
+
+[node name="glow" type="Sprite2D" parent="." unique_id=40432966]
+position = Vector2(-2, -18)
+texture = ExtResource("1_urkc5")
+centered = false
+region_enabled = true
+region_rect = Rect2(270, 203, 5, 12)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1818762683]
+position = Vector2(0, -8)
+shape = SubResource("CircleShape2D_a0c8e")
+
+[node name="body" type="StaticBody2D" parent="." unique_id=1979750368]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="body" unique_id=212710433]
+position = Vector2(0, -5)
+shape = SubResource("RectangleShape2D_p18l8")

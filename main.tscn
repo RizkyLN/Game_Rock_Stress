@@ -1,0 +1,52 @@
+[gd_scene format=3 uid="uid://dlw12d0sel3m7"]
+
+[ext_resource type="PackedScene" uid="uid://rjwc7lbmxffw" path="res://Rock/asset/ui/ui_layer.tscn" id="2_lquwl"]
+[ext_resource type="Texture2D" uid="uid://q6w4brt8w358" path="res://Rock/asset/HUD/Joystick_base.png" id="3_1bvp3"]
+[ext_resource type="Script" uid="uid://bycpnwl4aqwte" path="res://mobile_joystick.gd" id="3_lquwl"]
+[ext_resource type="Texture2D" uid="uid://dh1n7gh0nxnjh" path="res://Rock/asset/HUD/Joystick_knob.png" id="4_lquwl"]
+[ext_resource type="PackedScene" uid="uid://bu4e4mkppfwqh" path="res://Rock/scenes/Level_1.tscn" id="6_7mycd"]
+[ext_resource type="Script" uid="uid://cnqwwm583ve5" path="res://bgm_player.gd" id="7_bgm"]
+
+[node name="Main" type="Node2D" unique_id=619155587]
+metadata/_edit_lock_ = true
+
+[node name="BGM" type="Node" parent="." unique_id=1263733156]
+script = ExtResource("7_bgm")
+
+[node name="Level1" parent="." unique_id=1949784578 instance=ExtResource("6_7mycd")]
+position = Vector2(20, 6)
+metadata/_edit_lock_ = true
+
+[node name="UILayer" parent="." unique_id=790211300 instance=ExtResource("2_lquwl")]
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1873214517]
+
+[node name="MobileControls" type="Control" parent="CanvasLayer" unique_id=1863966955]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("3_lquwl")
+metadata/_edit_lock_ = true
+
+[node name="Base" type="TextureRect" parent="CanvasLayer/MobileControls" unique_id=2068426248]
+layout_mode = 0
+offset_left = 28.0
+offset_top = 444.0
+offset_right = 204.0
+offset_bottom = 620.0
+texture = ExtResource("3_1bvp3")
+expand_mode = 1
+metadata/_edit_lock_ = true
+
+[node name="Knob" type="TextureRect" parent="CanvasLayer/MobileControls" unique_id=1532271951]
+layout_mode = 0
+offset_left = 81.0
+offset_top = 498.0
+offset_right = 149.0
+offset_bottom = 566.0
+texture = ExtResource("4_lquwl")
+expand_mode = 1
+metadata/_edit_lock_ = true

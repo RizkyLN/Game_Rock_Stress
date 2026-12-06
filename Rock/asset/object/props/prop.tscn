@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://2t0utf486iyu"]
+
+[ext_resource type="Script" uid="uid://djcakd6o5xcym" path="res://Rock/asset/object/props/prop.gd" id="1_prop"]
+[ext_resource type="Texture2D" uid="uid://dx6w0xuhq1hqp" path="res://Rock/asset/object/TX Props with Shadow.png" id="2_l1x3g"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5qpd0"]
+size = Vector2(25, 15)
+
+[node name="prop" type="StaticBody2D" unique_id=1763488610]
+script = ExtResource("1_prop")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1954395624]
+position = Vector2(-18, -66)
+texture = ExtResource("2_l1x3g")
+centered = false
+region_enabled = true
+region_rect = Rect2(227, 91, 37, 66)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1824039607]
+position = Vector2(0, -8)
+shape = SubResource("RectangleShape2D_5qpd0")

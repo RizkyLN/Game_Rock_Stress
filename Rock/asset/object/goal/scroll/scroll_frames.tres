@@ -1,0 +1,409 @@
+[gd_resource type="SpriteFrames" format=3 uid="uid://bagb6q7s0r0hu"]
+
+[ext_resource type="Texture2D" uid="uid://bfctbr0poxf2q" path="res://Rock/asset/object/goal/scroll/scroll_idle_sheet.png" id="1_idle"]
+[ext_resource type="Texture2D" uid="uid://clnwt4yj1t4iw" path="res://Rock/asset/object/goal/scroll/scroll_vanish_sheet.png" id="2_vanish"]
+
+[sub_resource type="AtlasTexture" id="idle_0"]
+atlas = ExtResource("1_idle")
+region = Rect2(0, 0, 112, 112)
+
+[sub_resource type="AtlasTexture" id="idle_1"]
+atlas = ExtResource("1_idle")
+region = Rect2(112, 0, 112, 112)
+
+[sub_resource type="AtlasTexture" id="idle_2"]
+atlas = ExtResource("1_idle")
+region = Rect2(224, 0, 112, 112)
+
+[sub_resource type="AtlasTexture" id="idle_3"]
+atlas = ExtResource("1_idle")
+region = Rect2(336, 0, 112, 112)
+
+[sub_resource type="AtlasTexture" id="idle_4"]
+atlas = ExtResource("1_idle")
+region = Rect2(448, 0, 112, 112)
+
+[sub_resource type="AtlasTexture" id="idle_5"]
+atlas = ExtResource("1_idle")
+region = Rect2(560, 0, 112, 112)
+
+[sub_resource type="AtlasTexture" id="idle_6"]
+atlas = ExtResource("1_idle")
+region = Rect2(672, 0, 112, 112)
+
+[sub_resource type="AtlasTexture" id="idle_7"]
+atlas = ExtResource("1_idle")
+region = Rect2(784, 0, 112, 112)
+
+[sub_resource type="AtlasTexture" id="idle_8"]
+atlas = ExtResource("1_idle")
+region = Rect2(0, 112, 112, 112)
+
+[sub_resource type="AtlasTexture" id="idle_9"]
+atlas = ExtResource("1_idle")
+region = Rect2(112, 112, 112, 112)
+
+[sub_resource type="AtlasTexture" id="idle_10"]
+atlas = ExtResource("1_idle")
+region = Rect2(224, 112, 112, 112)
+
+[sub_resource type="AtlasTexture" id="idle_11"]
+atlas = ExtResource("1_idle")
+region = Rect2(336, 112, 112, 112)
+
+[sub_resource type="AtlasTexture" id="idle_12"]
+atlas = ExtResource("1_idle")
+region = Rect2(448, 112, 112, 112)
+
+[sub_resource type="AtlasTexture" id="idle_13"]
+atlas = ExtResource("1_idle")
+region = Rect2(560, 112, 112, 112)
+
+[sub_resource type="AtlasTexture" id="idle_14"]
+atlas = ExtResource("1_idle")
+region = Rect2(672, 112, 112, 112)
+
+[sub_resource type="AtlasTexture" id="idle_15"]
+atlas = ExtResource("1_idle")
+region = Rect2(784, 112, 112, 112)
+
+[sub_resource type="AtlasTexture" id="idle_16"]
+atlas = ExtResource("1_idle")
+region = Rect2(0, 224, 112, 112)
+
+[sub_resource type="AtlasTexture" id="idle_17"]
+atlas = ExtResource("1_idle")
+region = Rect2(112, 224, 112, 112)
+
+[sub_resource type="AtlasTexture" id="idle_18"]
+atlas = ExtResource("1_idle")
+region = Rect2(224, 224, 112, 112)
+
+[sub_resource type="AtlasTexture" id="idle_19"]
+atlas = ExtResource("1_idle")
+region = Rect2(336, 224, 112, 112)
+
+[sub_resource type="AtlasTexture" id="idle_20"]
+atlas = ExtResource("1_idle")
+region = Rect2(448, 224, 112, 112)
+
+[sub_resource type="AtlasTexture" id="idle_21"]
+atlas = ExtResource("1_idle")
+region = Rect2(560, 224, 112, 112)
+
+[sub_resource type="AtlasTexture" id="idle_22"]
+atlas = ExtResource("1_idle")
+region = Rect2(672, 224, 112, 112)
+
+[sub_resource type="AtlasTexture" id="idle_23"]
+atlas = ExtResource("1_idle")
+region = Rect2(784, 224, 112, 112)
+
+[sub_resource type="AtlasTexture" id="idle_24"]
+atlas = ExtResource("1_idle")
+region = Rect2(0, 336, 112, 112)
+
+[sub_resource type="AtlasTexture" id="idle_25"]
+atlas = ExtResource("1_idle")
+region = Rect2(112, 336, 112, 112)
+
+[sub_resource type="AtlasTexture" id="idle_26"]
+atlas = ExtResource("1_idle")
+region = Rect2(224, 336, 112, 112)
+
+[sub_resource type="AtlasTexture" id="idle_27"]
+atlas = ExtResource("1_idle")
+region = Rect2(336, 336, 112, 112)
+
+[sub_resource type="AtlasTexture" id="idle_28"]
+atlas = ExtResource("1_idle")
+region = Rect2(448, 336, 112, 112)
+
+[sub_resource type="AtlasTexture" id="idle_29"]
+atlas = ExtResource("1_idle")
+region = Rect2(560, 336, 112, 112)
+
+[sub_resource type="AtlasTexture" id="idle_30"]
+atlas = ExtResource("1_idle")
+region = Rect2(672, 336, 112, 112)
+
+[sub_resource type="AtlasTexture" id="idle_31"]
+atlas = ExtResource("1_idle")
+region = Rect2(784, 336, 112, 112)
+
+[sub_resource type="AtlasTexture" id="idle_32"]
+atlas = ExtResource("1_idle")
+region = Rect2(0, 448, 112, 112)
+
+[sub_resource type="AtlasTexture" id="idle_33"]
+atlas = ExtResource("1_idle")
+region = Rect2(112, 448, 112, 112)
+
+[sub_resource type="AtlasTexture" id="idle_34"]
+atlas = ExtResource("1_idle")
+region = Rect2(224, 448, 112, 112)
+
+[sub_resource type="AtlasTexture" id="idle_35"]
+atlas = ExtResource("1_idle")
+region = Rect2(336, 448, 112, 112)
+
+[sub_resource type="AtlasTexture" id="idle_36"]
+atlas = ExtResource("1_idle")
+region = Rect2(448, 448, 112, 112)
+
+[sub_resource type="AtlasTexture" id="idle_37"]
+atlas = ExtResource("1_idle")
+region = Rect2(560, 448, 112, 112)
+
+[sub_resource type="AtlasTexture" id="idle_38"]
+atlas = ExtResource("1_idle")
+region = Rect2(672, 448, 112, 112)
+
+[sub_resource type="AtlasTexture" id="idle_39"]
+atlas = ExtResource("1_idle")
+region = Rect2(784, 448, 112, 112)
+
+[sub_resource type="AtlasTexture" id="van_0"]
+atlas = ExtResource("2_vanish")
+region = Rect2(0, 0, 112, 112)
+
+[sub_resource type="AtlasTexture" id="van_1"]
+atlas = ExtResource("2_vanish")
+region = Rect2(112, 0, 112, 112)
+
+[sub_resource type="AtlasTexture" id="van_2"]
+atlas = ExtResource("2_vanish")
+region = Rect2(224, 0, 112, 112)
+
+[sub_resource type="AtlasTexture" id="van_3"]
+atlas = ExtResource("2_vanish")
+region = Rect2(336, 0, 112, 112)
+
+[sub_resource type="AtlasTexture" id="van_4"]
+atlas = ExtResource("2_vanish")
+region = Rect2(448, 0, 112, 112)
+
+[sub_resource type="AtlasTexture" id="van_5"]
+atlas = ExtResource("2_vanish")
+region = Rect2(560, 0, 112, 112)
+
+[sub_resource type="AtlasTexture" id="van_6"]
+atlas = ExtResource("2_vanish")
+region = Rect2(672, 0, 112, 112)
+
+[sub_resource type="AtlasTexture" id="van_7"]
+atlas = ExtResource("2_vanish")
+region = Rect2(784, 0, 112, 112)
+
+[sub_resource type="AtlasTexture" id="van_8"]
+atlas = ExtResource("2_vanish")
+region = Rect2(0, 112, 112, 112)
+
+[sub_resource type="AtlasTexture" id="van_9"]
+atlas = ExtResource("2_vanish")
+region = Rect2(112, 112, 112, 112)
+
+[sub_resource type="AtlasTexture" id="van_10"]
+atlas = ExtResource("2_vanish")
+region = Rect2(224, 112, 112, 112)
+
+[sub_resource type="AtlasTexture" id="van_11"]
+atlas = ExtResource("2_vanish")
+region = Rect2(336, 112, 112, 112)
+
+[sub_resource type="AtlasTexture" id="van_12"]
+atlas = ExtResource("2_vanish")
+region = Rect2(448, 112, 112, 112)
+
+[sub_resource type="AtlasTexture" id="van_13"]
+atlas = ExtResource("2_vanish")
+region = Rect2(560, 112, 112, 112)
+
+[sub_resource type="AtlasTexture" id="van_14"]
+atlas = ExtResource("2_vanish")
+region = Rect2(672, 112, 112, 112)
+
+[sub_resource type="AtlasTexture" id="van_15"]
+atlas = ExtResource("2_vanish")
+region = Rect2(784, 112, 112, 112)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("idle_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("idle_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("idle_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("idle_3")
+}, {
+"duration": 1.0,
+"texture": SubResource("idle_4")
+}, {
+"duration": 1.0,
+"texture": SubResource("idle_5")
+}, {
+"duration": 1.0,
+"texture": SubResource("idle_6")
+}, {
+"duration": 1.0,
+"texture": SubResource("idle_7")
+}, {
+"duration": 1.0,
+"texture": SubResource("idle_8")
+}, {
+"duration": 1.0,
+"texture": SubResource("idle_9")
+}, {
+"duration": 1.0,
+"texture": SubResource("idle_10")
+}, {
+"duration": 1.0,
+"texture": SubResource("idle_11")
+}, {
+"duration": 1.0,
+"texture": SubResource("idle_12")
+}, {
+"duration": 1.0,
+"texture": SubResource("idle_13")
+}, {
+"duration": 1.0,
+"texture": SubResource("idle_14")
+}, {
+"duration": 1.0,
+"texture": SubResource("idle_15")
+}, {
+"duration": 1.0,
+"texture": SubResource("idle_16")
+}, {
+"duration": 1.0,
+"texture": SubResource("idle_17")
+}, {
+"duration": 1.0,
+"texture": SubResource("idle_18")
+}, {
+"duration": 1.0,
+"texture": SubResource("idle_19")
+}, {
+"duration": 1.0,
+"texture": SubResource("idle_20")
+}, {
+"duration": 1.0,
+"texture": SubResource("idle_21")
+}, {
+"duration": 1.0,
+"texture": SubResource("idle_22")
+}, {
+"duration": 1.0,
+"texture": SubResource("idle_23")
+}, {
+"duration": 1.0,
+"texture": SubResource("idle_24")
+}, {
+"duration": 1.0,
+"texture": SubResource("idle_25")
+}, {
+"duration": 1.0,
+"texture": SubResource("idle_26")
+}, {
+"duration": 1.0,
+"texture": SubResource("idle_27")
+}, {
+"duration": 1.0,
+"texture": SubResource("idle_28")
+}, {
+"duration": 1.0,
+"texture": SubResource("idle_29")
+}, {
+"duration": 1.0,
+"texture": SubResource("idle_30")
+}, {
+"duration": 1.0,
+"texture": SubResource("idle_31")
+}, {
+"duration": 1.0,
+"texture": SubResource("idle_32")
+}, {
+"duration": 1.0,
+"texture": SubResource("idle_33")
+}, {
+"duration": 1.0,
+"texture": SubResource("idle_34")
+}, {
+"duration": 1.0,
+"texture": SubResource("idle_35")
+}, {
+"duration": 1.0,
+"texture": SubResource("idle_36")
+}, {
+"duration": 1.0,
+"texture": SubResource("idle_37")
+}, {
+"duration": 1.0,
+"texture": SubResource("idle_38")
+}, {
+"duration": 1.0,
+"texture": SubResource("idle_39")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("van_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("van_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("van_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("van_3")
+}, {
+"duration": 1.0,
+"texture": SubResource("van_4")
+}, {
+"duration": 1.0,
+"texture": SubResource("van_5")
+}, {
+"duration": 1.0,
+"texture": SubResource("van_6")
+}, {
+"duration": 1.0,
+"texture": SubResource("van_7")
+}, {
+"duration": 1.0,
+"texture": SubResource("van_8")
+}, {
+"duration": 1.0,
+"texture": SubResource("van_9")
+}, {
+"duration": 1.0,
+"texture": SubResource("van_10")
+}, {
+"duration": 1.0,
+"texture": SubResource("van_11")
+}, {
+"duration": 1.0,
+"texture": SubResource("van_12")
+}, {
+"duration": 1.0,
+"texture": SubResource("van_13")
+}, {
+"duration": 1.0,
+"texture": SubResource("van_14")
+}, {
+"duration": 1.0,
+"texture": SubResource("van_15")
+}],
+"loop": 0,
+"name": &"vanish",
+"speed": 16.0
+}]

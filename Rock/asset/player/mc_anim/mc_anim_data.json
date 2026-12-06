@@ -1,0 +1,50 @@
+{
+ "frame_size": [
+  96,
+  88
+ ],
+ "pivot_bottom_center": [
+  48,
+  70
+ ],
+ "zzz": {
+  "frame_size": [
+   40,
+   48
+  ],
+  "offset_from_frame_topleft": [
+   54,
+   0
+  ],
+  "frames": 8,
+  "fps": 8
+ },
+ "animations": {
+  "idle": {
+   "frames": 4,
+   "fps": 3,
+   "loop": true
+  },
+  "sleep_down": {
+   "frames": 6,
+   "fps": 6,
+   "loop": false
+  },
+  "sleep_loop": {
+   "frames": 6,
+   "fps": 4,
+   "loop": true
+  },
+  "wake": {
+   "frames": 4,
+   "fps": 10,
+   "loop": false
+  },
+  "respawn": {
+   "frames": 12,
+   "fps": 12,
+   "loop": false
+  }
+ },
+ "note": "idle -> (diam beberapa detik) sleep_down -> sleep_loop + zzz; input apa pun -> wake -> idle"
+}

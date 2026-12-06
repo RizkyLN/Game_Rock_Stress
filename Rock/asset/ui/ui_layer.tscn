@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://rjwc7lbmxffw"]
+
+[ext_resource type="Script" uid="uid://b5lbrlaei0he" path="res://Rock/asset/ui/ui_layer.gd" id="1_script"]
+
+[node name="UILayer" type="CanvasLayer" unique_id=816093406]
+layer = 10
+script = ExtResource("1_script")
+click_volume_db = 6.5

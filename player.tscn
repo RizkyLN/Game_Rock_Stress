@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://cdmy7hwka05ut"]
+
+[ext_resource type="Script" uid="uid://b1bg601dlsxbl" path="res://player.gd" id="1_onrkg"]
+[ext_resource type="Texture2D" uid="uid://cnb7u7dq3t681" path="res://Rock/asset/player/MC.png" id="2_i3pqv"]
+
+[node name="player" type="CharacterBody2D" unique_id=1649727476]
+script = ExtResource("1_onrkg")
+god_mode = true
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1464451131]
+position = Vector2(-1, 1)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_i3pqv")
+metadata/_edit_lock_ = true
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1914009085]
+zoom = Vector2(3, 3)
+metadata/_edit_lock_ = true
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="." unique_id=1813225215]
+polygon = PackedVector2Array(13, 0, 13, 2, 11, 3, 11, 8, 9, 9, 6, 10, 2, 10, 1, 8, -4, 7, -9, 5, -12, 6, -13, 5, -15, 4, -15, 2, -14, -1, -12, -2, 8, -2, 12, -2)

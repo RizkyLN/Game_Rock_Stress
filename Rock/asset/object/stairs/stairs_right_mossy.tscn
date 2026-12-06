@@ -1,0 +1,39 @@
+[gd_scene format=3 uid="uid://bi20rt3ahys5f"]
+
+[ext_resource type="Texture2D" uid="uid://c4odjm7pplq3x" path="res://Rock/asset/object/TX_Struct/TX_Struct_011.png" id="1_d4syi"]
+[ext_resource type="Script" uid="uid://doaygsrbngfa5" path="res://Rock/asset/object/stairs/stairs_zone.gd" id="2_d4syi"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_kdx76"]
+size = Vector2(80, 48)
+
+[node name="stairs_right_mossy" type="Node2D" unique_id=460593004]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1196335122]
+physics_interpolation_mode = 1
+texture = ExtResource("1_d4syi")
+metadata/_edit_lock_ = true
+
+[node name="stairs_zone" type="Area2D" parent="." unique_id=68839235]
+script = ExtResource("2_d4syi")
+metadata/_edit_lock_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="stairs_zone" unique_id=696068059]
+shape = SubResource("RectangleShape2D_kdx76")
+metadata/_edit_lock_ = true
+
+[node name="stairs_walls" type="StaticBody2D" parent="." unique_id=1863162876]
+metadata/_edit_lock_ = true
+
+[node name="rail_upper" type="CollisionPolygon2D" parent="stairs_walls" unique_id=2085382499]
+polygon = PackedVector2Array(-36, -48, 43, -10, 43, -5, -36, -43)
+metadata/_edit_lock_ = true
+
+[node name="rail_lower" type="CollisionPolygon2D" parent="stairs_walls" unique_id=1652645476]
+polygon = PackedVector2Array(-37, -4, -37, 39, 43, 40, 43, 36)
+metadata/_edit_lock_ = true
+
+[node name="rail_straight" type="CollisionPolygon2D" parent="stairs_walls" unique_id=2037501213]
+polygon = PackedVector2Array(-43, -5, -43, 48, -37, 48, -37, -5)
+
+[node name="rail_straight2" type="CollisionPolygon2D" parent="stairs_walls" unique_id=1048722744]
+polygon = PackedVector2Array(-43, -48, -43, -43, -36, -43, -36, -48)

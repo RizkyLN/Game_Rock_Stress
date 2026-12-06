@@ -1,0 +1,42 @@
+[gd_scene format=3 uid="uid://bx7spkr02vjfl"]
+
+[ext_resource type="Texture2D" uid="uid://h14d33dvy8tx" path="res://Rock/asset/object/TX_Struct/TX_Struct_007.png" id="1_2kn3l"]
+[ext_resource type="Script" uid="uid://doaygsrbngfa5" path="res://Rock/asset/object/stairs/stairs_zone.gd" id="2_wq6kv"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_kdx76"]
+size = Vector2(48, 82)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hvcph"]
+size = Vector2(8, 96)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_h4p1v"]
+size = Vector2(8, 96)
+
+[node name="stairs_centerLeft_mossy" type="Node2D" unique_id=460593004]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1196335122]
+physics_interpolation_mode = 1
+texture = ExtResource("1_2kn3l")
+metadata/_edit_lock_ = true
+
+[node name="stairs_zone" type="Area2D" parent="." unique_id=68839235]
+script = ExtResource("2_wq6kv")
+slope = 0.0
+metadata/_edit_lock_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="stairs_zone" unique_id=696068059]
+shape = SubResource("RectangleShape2D_kdx76")
+metadata/_edit_lock_ = true
+
+[node name="stairs_walls" type="StaticBody2D" parent="." unique_id=1863162876]
+metadata/_edit_lock_ = true
+
+[node name="pillar_left" type="CollisionShape2D" parent="stairs_walls" unique_id=1684139546]
+position = Vector2(-28, 0)
+shape = SubResource("RectangleShape2D_hvcph")
+metadata/_edit_lock_ = true
+
+[node name="pillar_right" type="CollisionShape2D" parent="stairs_walls" unique_id=79097974]
+position = Vector2(28, 0)
+shape = SubResource("RectangleShape2D_h4p1v")
+metadata/_edit_lock_ = true

@@ -1,0 +1,39 @@
+{
+ "frame_size": [
+  172,
+  183
+ ],
+ "anchor": [
+  86,
+  123
+ ],
+ "fps": 25,
+ "directions": [
+  "E",
+  "SE",
+  "S",
+  "SW",
+  "W",
+  "NW",
+  "N",
+  "NE"
+ ],
+ "animations": {
+  "idle": {
+   "frames": 1,
+   "loop": true
+  },
+  "wake": {
+   "frames": 13,
+   "loop": false
+  },
+  "chase": {
+   "frames": 14,
+   "loop": true
+  },
+  "attack": {
+   "frames": 35,
+   "loop": false
+  }
+ }
+}

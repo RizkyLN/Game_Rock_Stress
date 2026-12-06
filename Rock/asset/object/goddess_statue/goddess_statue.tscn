@@ -1,0 +1,181 @@
+[gd_scene format=3 uid="uid://dxkqf46df6ar0"]
+
+[ext_resource type="Script" uid="uid://crdl4xxj44myx" path="res://Rock/asset/object/goddess_statue/goddess_statue.gd" id="1_script"]
+[ext_resource type="Texture2D" uid="uid://b0jiwg3fci6hu" path="res://Rock/asset/ui/ui_kit_dialog/fx/statue_original.png" id="2_statue"]
+[ext_resource type="Texture2D" uid="uid://b0jw1gbjj3lbi" path="res://Rock/asset/ui/ui_kit_dialog/fx/statue_aura_sheet.png" id="2_vv6ir"]
+[ext_resource type="Texture2D" uid="uid://qtbs24wl2rl7" path="res://Rock/asset/ui/ui_kit_dialog/interact/prompt_key_interact_sheet.png" id="4_h8a2i"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_en6f3"]
+atlas = ExtResource("2_vv6ir")
+region = Rect2(0, 0, 80, 104)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_j5dn5"]
+atlas = ExtResource("2_vv6ir")
+region = Rect2(80, 0, 80, 104)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ahafo"]
+atlas = ExtResource("2_vv6ir")
+region = Rect2(160, 0, 80, 104)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cxx42"]
+atlas = ExtResource("2_vv6ir")
+region = Rect2(240, 0, 80, 104)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_v300y"]
+atlas = ExtResource("2_vv6ir")
+region = Rect2(320, 0, 80, 104)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4tgbh"]
+atlas = ExtResource("2_vv6ir")
+region = Rect2(400, 0, 80, 104)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dldna"]
+atlas = ExtResource("2_vv6ir")
+region = Rect2(480, 0, 80, 104)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ltvxc"]
+atlas = ExtResource("2_vv6ir")
+region = Rect2(560, 0, 80, 104)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_y6sbb"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_en6f3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_j5dn5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ahafo")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cxx42")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_v300y")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4tgbh")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dldna")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ltvxc")
+}],
+"loop": 1,
+"name": &"aura",
+"speed": 7.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_foot"]
+size = Vector2(36, 15)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_interact"]
+resource_local_to_scene = true
+radius = 48.0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rf4wb"]
+atlas = ExtResource("4_h8a2i")
+region = Rect2(0, 0, 96, 34)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hq4u3"]
+atlas = ExtResource("4_h8a2i")
+region = Rect2(96, 0, 96, 34)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0b7sc"]
+atlas = ExtResource("4_h8a2i")
+region = Rect2(192, 0, 96, 34)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cgt86"]
+atlas = ExtResource("4_h8a2i")
+region = Rect2(288, 0, 96, 34)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_haahc"]
+atlas = ExtResource("4_h8a2i")
+region = Rect2(384, 0, 96, 34)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4s4ti"]
+atlas = ExtResource("4_h8a2i")
+region = Rect2(480, 0, 96, 34)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_leykb"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rf4wb")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hq4u3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0b7sc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cgt86")
+}],
+"loop": 0,
+"name": &"appear",
+"speed": 16.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_haahc")
+}],
+"loop": 0,
+"name": &"idle",
+"speed": 1.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4s4ti")
+}],
+"loop": 0,
+"name": &"press",
+"speed": 1.0
+}]
+
+[node name="GoddessStatue" type="Node2D" unique_id=2033257410]
+scale = Vector2(1.5, 1.5)
+script = ExtResource("1_script")
+
+[node name="AuraSprite" type="AnimatedSprite2D" parent="." unique_id=252885001]
+texture_filter = 1
+position = Vector2(-40, -97)
+sprite_frames = SubResource("SpriteFrames_y6sbb")
+animation = &"aura"
+frame_progress = 0.6402888
+centered = false
+offset = Vector2(-2, 0)
+
+[node name="StatueSprite" type="Sprite2D" parent="." unique_id=753064832]
+texture_filter = 1
+position = Vector2(-20, -73)
+texture = ExtResource("2_statue")
+centered = false
+
+[node name="Body" type="StaticBody2D" parent="." unique_id=1876425999]
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Body" unique_id=513643691]
+position = Vector2(-1.5, -7.5)
+shape = SubResource("RectangleShape2D_foot")
+
+[node name="InteractArea" type="Area2D" parent="." unique_id=1331113313]
+collision_layer = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="InteractArea" unique_id=2099452919]
+position = Vector2(0, -10)
+shape = SubResource("CircleShape2D_interact")
+
+[node name="InteractPrompt" type="AnimatedSprite2D" parent="." unique_id=777018951]
+visible = false
+z_index = 20
+texture_filter = 1
+position = Vector2(0, -82)
+scale = Vector2(0.65, 0.65)
+sprite_frames = SubResource("SpriteFrames_leykb")
+animation = &"appear"
+centered = false
+offset = Vector2(-48, -33)

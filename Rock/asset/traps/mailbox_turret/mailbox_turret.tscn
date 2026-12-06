@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://cr7y8sj4xt8k4"]
+
+[ext_resource type="Script" uid="uid://uel1y8b3j5kk" path="res://Rock/asset/traps/mailbox_turret/mailbox_turret.gd" id="1_454f2"]
+[ext_resource type="Texture2D" uid="uid://c0q3aod2ykpc6" path="res://Rock/asset/traps/mailbox_turret/mailbox8_spritesheet.png" id="2_1mjhe"]
+[ext_resource type="PackedScene" uid="uid://b7m0jwc7dh0nk" path="res://Rock/asset/traps/mailbox_turret/paper_plane.tscn" id="3_jkd2m"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_detect"]
+resource_local_to_scene = true
+radius = 240.0
+
+[node name="MailboxTurret" type="Node2D" unique_id=1593932280]
+script = ExtResource("1_454f2")
+sheet = ExtResource("2_1mjhe")
+projectile_scene = ExtResource("3_jkd2m")
+open_volume_db = 2.0
+shoot_volume_db = -4.5
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1796922840]
+
+[node name="DetectionArea" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DetectionArea"]
+shape = SubResource("CircleShape2D_detect")

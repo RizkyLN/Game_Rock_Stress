@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://cl2ryrl6edswv"]
+
+[ext_resource type="Texture2D" uid="uid://chcxuseo51f77" path="res://Rock/asset/object/TX Plant with Shadow.png" id="1_087k8"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hvcph"]
+size = Vector2(10, 6)
+
+[node name="tree_1" type="Node2D" unique_id=1870604897]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1951541182]
+texture = ExtResource("1_087k8")
+centered = false
+offset = Vector2(-55, -139)
+region_enabled = true
+region_rect = Rect2(24, 14, 113, 139)
+
+[node name="trunk" type="StaticBody2D" parent="Sprite2D" unique_id=847856197]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Sprite2D/trunk" unique_id=57921047]
+position = Vector2(0, -3)
+shape = SubResource("RectangleShape2D_hvcph")

@@ -1,0 +1,80 @@
+{
+ "dialog": {
+  "panel_9slice_margin": 12,
+  "nameplate_9slice_margin_lr": 8,
+  "portrait_frame": [
+   56,
+   56
+  ],
+  "portrait": [
+   48,
+   48
+  ],
+  "next_arrow": [
+   13,
+   12,
+   "4 frame"
+  ],
+  "choice_9slice_margin": 8,
+  "layout_480x270": {
+   "box": [
+    20,
+    178,
+    440,
+    76
+   ],
+   "portrait_frame_offset": [
+    10,
+    10
+   ],
+   "text_origin_offset": [
+    76,
+    14
+   ],
+   "text_width": 340
+  }
+ },
+ "prompt": {
+  "frame": [
+   96,
+   34
+  ],
+  "tail_tip_anchor": [
+   48,
+   33
+  ],
+  "frames": "0-3 muncul, 4 diam, 5 tekan",
+  "variants": [
+   "key_talk",
+   "key_interact",
+   "touch",
+   "pad_talk"
+  ]
+ },
+ "hold_ring": {
+  "frame": [
+   28,
+   28
+  ],
+  "frames": 12
+ },
+ "touch_button": [
+  44,
+  44
+ ],
+ "statue": {
+  "size": [
+   41,
+   73
+  ],
+  "aura_frame": [
+   80,
+   104
+  ],
+  "aura_frames": 8,
+  "statue_top_left_in_aura": [
+   20,
+   24
+  ]
+ }
+}

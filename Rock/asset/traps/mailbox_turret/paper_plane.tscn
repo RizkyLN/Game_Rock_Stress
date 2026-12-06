@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://b7m0jwc7dh0nk"]
+
+[ext_resource type="Script" uid="uid://cueucbacdxasu" path="res://Rock/asset/traps/mailbox_turret/paper_plane.gd" id="1_k2gyx"]
+[ext_resource type="Texture2D" uid="uid://ybhgyjh0qe6c" path="res://Rock/asset/traps/mailbox_turret/paper_plane_hit_spritesheet.png" id="2_nqo1k"]
+[ext_resource type="Texture2D" uid="uid://hr0gx3q0o3j8" path="res://Rock/asset/traps/mailbox_turret/paper_plane_16dir_spritesheet.png" id="2_rjlpl"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_rjlpl"]
+radius = 5.0
+
+[node name="PaperPlane" type="Area2D" unique_id=1673687092]
+collision_layer = 0
+script = ExtResource("1_k2gyx")
+hit_sheet = ExtResource("2_nqo1k")
+
+[node name="Fly" type="Sprite2D" parent="." unique_id=1870361678]
+texture = ExtResource("2_rjlpl")
+hframes = 16
+vframes = 2
+
+[node name="HitFx" type="AnimatedSprite2D" parent="." unique_id=1495485171]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=231728405]
+shape = SubResource("CircleShape2D_rjlpl")

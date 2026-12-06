@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://b7ong6k7ygkso"
+path="res://.godot/imported/UI Click.ogg-2388ceed3d17627c7ad81f77a771dc50.oggvorbisstr"
+
+[deps]
+
+source_file="res://Rock/asset/audio/sfx/ui/UI Click.ogg"
+dest_files=["res://.godot/imported/UI Click.ogg-2388ceed3d17627c7ad81f77a771dc50.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4
