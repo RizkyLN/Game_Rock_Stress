@@ -1,5 +1,7 @@
 # Rock (`Game_Rock_Stress`)
 
+Note : Asset beberapa generate ai dan sisanya ambil dari website
+
 Game 2D top-down pixel art berbasis **Godot Engine 4.7** (*GL Compatibility*). Pemain mengendalikan **Rock**, sebongkah batu hidup yang harus bertahan melewati berbagai jebakan tersembunyi, mengaktifkan checkpoint batu rune, dan mencapai altar Goal.
 
 ---
