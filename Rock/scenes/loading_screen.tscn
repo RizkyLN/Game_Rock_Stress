@@ -1,6 +1,14 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://Rock/scenes/loading_screen.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://Rock/asset/ui/ui_kit_loading/loading_bg.png" id="2_bg"]
+[ext_resource type="Texture2D" path="res://Rock/asset/ui/ui_kit_loading/loading_bar_under.png" id="3_bar_under"]
+[ext_resource type="Texture2D" path="res://Rock/asset/ui/ui_kit_loading/loading_bar_progress.png" id="4_bar_prog"]
+[ext_resource type="Texture2D" path="res://Rock/asset/ui/ui_kit_loading/loading_marker_rock_sheet.png" id="5_marker"]
+[ext_resource type="Texture2D" path="res://Rock/asset/ui/ui_kit_loading/loading_text_sheet.png" id="6_text"]
+[ext_resource type="Texture2D" path="res://Rock/asset/ui/ui_kit_loading/loading_tip_box.png" id="7_tip_box"]
+[ext_resource type="Texture2D" path="res://Rock/asset/ui/ui_kit_loading/level1_card.png" id="8_card"]
+[ext_resource type="FontFile" path="res://Rock/asset/ui/ui_kit/font/pixel_font_1x.fnt" id="9_font1x"]
 
 [node name="LoadingScreen" type="Control"]
 layout_mode = 3
@@ -10,3 +18,110 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_script")
+
+[node name="FadeLayer" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Bg" type="TextureRect" parent="FadeLayer"]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("2_bg")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Content" type="Control" parent="FadeLayer"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -640.0
+offset_top = -360.0
+offset_right = -160.0
+offset_bottom = -90.0
+scale = Vector2(2.666667, 2.666667)
+mouse_filter = 2
+
+[node name="LoadingText" type="Sprite2D" parent="FadeLayer/Content"]
+texture_filter = 1
+position = Vector2(180, 132)
+texture = ExtResource("6_text")
+centered = false
+hframes = 4
+
+[node name="ProgressBar" type="TextureProgressBar" parent="FadeLayer/Content"]
+texture_filter = 1
+layout_mode = 0
+offset_left = 100.0
+offset_top = 164.0
+offset_right = 380.0
+offset_bottom = 184.0
+max_value = 1.0
+step = 0.0
+value = 0.45
+texture_under = ExtResource("3_bar_under")
+texture_progress = ExtResource("4_bar_prog")
+
+[node name="RockMarker" type="Sprite2D" parent="FadeLayer/Content/ProgressBar"]
+texture_filter = 1
+position = Vector2(126, 14)
+texture = ExtResource("5_marker")
+centered = false
+offset = Vector2(-14, -23)
+hframes = 4
+
+[node name="TipBox" type="NinePatchRect" parent="FadeLayer/Content"]
+texture_filter = 1
+layout_mode = 0
+offset_left = 75.0
+offset_top = 217.0
+offset_right = 405.0
+offset_bottom = 249.0
+texture = ExtResource("7_tip_box")
+patch_margin_left = 10
+patch_margin_top = 10
+patch_margin_right = 10
+patch_margin_bottom = 10
+
+[node name="TipLabel" type="Label" parent="FadeLayer/Content/TipBox"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.956863, 0.933333, 0.862745, 1)
+theme_override_fonts/font = ExtResource("9_font1x")
+theme_override_font_sizes/font_size = 8
+text = "TIP: ROOTS AND TRAPS HIDE IN THE GRASS"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="LevelCard" type="TextureRect" parent="."]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -96.0
+offset_top = -296.0
+offset_right = -24.0
+offset_bottom = -200.0
+scale = Vector2(2.666667, 2.666667)
+mouse_filter = 2
+texture = ExtResource("8_card")

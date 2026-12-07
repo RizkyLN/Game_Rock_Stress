@@ -1,11 +1,203 @@
 [gd_scene format=3 uid="uid://cdmy7hwka05ut"]
 
 [ext_resource type="Script" uid="uid://b1bg601dlsxbl" path="res://player.gd" id="1_onrkg"]
+[ext_resource type="Texture2D" uid="uid://c3yyfhg1ex2dm" path="res://Rock/asset/fx/earth_cycle/earth_cycle_ring_sheet.png" id="2_hqtel"]
 [ext_resource type="Texture2D" uid="uid://cnb7u7dq3t681" path="res://Rock/asset/player/MC.png" id="2_i3pqv"]
+[ext_resource type="Texture2D" uid="uid://h5ofyxr5mlbj" path="res://Rock/asset/fx/earth_cycle/earth_cycle_orbit_sheet.png" id="2_sweqy"]
+[ext_resource type="Texture2D" uid="uid://c1145c5ph868k" path="res://Rock/asset/fx/earth_cycle/evade_dust_fx_sheet.png" id="5_sweqy"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_urp6f"]
+atlas = ExtResource("2_sweqy")
+region = Rect2(0, 0, 112, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bwjto"]
+atlas = ExtResource("2_sweqy")
+region = Rect2(112, 0, 112, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_606se"]
+atlas = ExtResource("2_sweqy")
+region = Rect2(224, 0, 112, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_u1c27"]
+atlas = ExtResource("2_sweqy")
+region = Rect2(336, 0, 112, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_op7ga"]
+atlas = ExtResource("2_sweqy")
+region = Rect2(448, 0, 112, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_q13i1"]
+atlas = ExtResource("2_sweqy")
+region = Rect2(560, 0, 112, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pylmc"]
+atlas = ExtResource("2_sweqy")
+region = Rect2(672, 0, 112, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pbfsw"]
+atlas = ExtResource("2_sweqy")
+region = Rect2(784, 0, 112, 96)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_hvcph"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_urp6f")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bwjto")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_606se")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_u1c27")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_op7ga")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_q13i1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pylmc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pbfsw")
+}],
+"loop": 1,
+"name": &"loop",
+"speed": 10.0
+}]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sweqy"]
+atlas = ExtResource("2_hqtel")
+region = Rect2(0, 0, 112, 56)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2hs0m"]
+atlas = ExtResource("2_hqtel")
+region = Rect2(112, 0, 112, 56)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1jxqw"]
+atlas = ExtResource("2_hqtel")
+region = Rect2(224, 0, 112, 56)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dw050"]
+atlas = ExtResource("2_hqtel")
+region = Rect2(336, 0, 112, 56)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_b26j0"]
+atlas = ExtResource("2_hqtel")
+region = Rect2(448, 0, 112, 56)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_n7ghd"]
+atlas = ExtResource("2_hqtel")
+region = Rect2(560, 0, 112, 56)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nvl01"]
+atlas = ExtResource("2_hqtel")
+region = Rect2(672, 0, 112, 56)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ivps1"]
+atlas = ExtResource("2_hqtel")
+region = Rect2(784, 0, 112, 56)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_kdx76"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_sweqy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2hs0m")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1jxqw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dw050")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_b26j0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_n7ghd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nvl01")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ivps1")
+}],
+"loop": 1,
+"name": &"loop",
+"speed": 10.0
+}]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5tmop"]
+atlas = ExtResource("5_sweqy")
+region = Rect2(0, 0, 48, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7ahtn"]
+atlas = ExtResource("5_sweqy")
+region = Rect2(48, 0, 48, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7lmhl"]
+atlas = ExtResource("5_sweqy")
+region = Rect2(96, 0, 48, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dx0e4"]
+atlas = ExtResource("5_sweqy")
+region = Rect2(144, 0, 48, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jm5j8"]
+atlas = ExtResource("5_sweqy")
+region = Rect2(192, 0, 48, 24)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_h4p1v"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5tmop")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7ahtn")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7lmhl")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dx0e4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jm5j8")
+}],
+"loop": 0,
+"name": &"dust",
+"speed": 16.0
+}]
 
 [node name="player" type="CharacterBody2D" unique_id=1649727476]
 script = ExtResource("1_onrkg")
 god_mode = true
+
+[node name="EarthCycleOrbit" type="AnimatedSprite2D" parent="." unique_id=46150817]
+position = Vector2(-1, 13)
+scale = Vector2(0.5, 0.5)
+sprite_frames = SubResource("SpriteFrames_hvcph")
+animation = &"loop"
+frame_progress = 0.7405983
+speed_scale = 0.6
+centered = false
+offset = Vector2(-56, -80)
+
+[node name="EarthCycleRing" type="AnimatedSprite2D" parent="." unique_id=1676993896]
+texture_filter = 1
+position = Vector2(-1, 3)
+scale = Vector2(0.45, 0.45)
+sprite_frames = SubResource("SpriteFrames_kdx76")
+animation = &"loop"
+frame_progress = 0.15545028
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1464451131]
 position = Vector2(-1, 1)
@@ -19,3 +211,14 @@ metadata/_edit_lock_ = true
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="." unique_id=1813225215]
 polygon = PackedVector2Array(13, 0, 13, 2, 11, 3, 11, 8, 9, 9, 6, 10, 2, 10, 1, 8, -4, 7, -9, 5, -12, 6, -13, 5, -15, 4, -15, 2, -14, -1, -12, -2, 8, -2, 12, -2)
+
+[node name="EvadeDust" type="AnimatedSprite2D" parent="." unique_id=1906860205]
+texture_filter = 1
+position = Vector2(-2, 8)
+scale = Vector2(0.6, 0.6)
+sprite_frames = SubResource("SpriteFrames_h4p1v")
+animation = &"dust"
+frame = 3
+frame_progress = 1.0
+centered = false
+offset = Vector2(-47, -12)

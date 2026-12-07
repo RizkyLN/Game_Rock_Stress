@@ -5,7 +5,9 @@
 [ext_resource type="Script" uid="uid://bycpnwl4aqwte" path="res://mobile_joystick.gd" id="3_lquwl"]
 [ext_resource type="Texture2D" uid="uid://dh1n7gh0nxnjh" path="res://Rock/asset/HUD/Joystick_knob.png" id="4_lquwl"]
 [ext_resource type="PackedScene" uid="uid://bu4e4mkppfwqh" path="res://Rock/scenes/Level_1.tscn" id="6_7mycd"]
+[ext_resource type="Script" uid="uid://gk81fptlfl4i" path="res://Rock/asset/ui/evade_button.gd" id="7_272bh"]
 [ext_resource type="Script" uid="uid://cnqwwm583ve5" path="res://bgm_player.gd" id="7_bgm"]
+[ext_resource type="Texture2D" path="res://Rock/asset/fx/earth_cycle/evade_button_01.png" id="8_evade_btn"]
 
 [node name="Main" type="Node2D" unique_id=619155587]
 metadata/_edit_lock_ = true
@@ -50,3 +52,32 @@ offset_bottom = 566.0
 texture = ExtResource("4_lquwl")
 expand_mode = 1
 metadata/_edit_lock_ = true
+
+[node name="EvadeButton" type="Control" parent="CanvasLayer" unique_id=1436765442]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("7_272bh")
+always_show = true
+
+[node name="ButtonIcon" type="TextureRect" parent="CanvasLayer/EvadeButton"]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -160.0
+offset_top = -160.0
+offset_right = -40.0
+offset_bottom = -40.0
+grow_horizontal = 0
+grow_vertical = 0
+mouse_filter = 2
+texture = ExtResource("8_evade_btn")
+expand_mode = 1

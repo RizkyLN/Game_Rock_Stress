@@ -1,0 +1,72 @@
+============================================================
+DAFTAR SFX YANG DIBUTUHKAN - GAME ROCK (EARTH CYCLE & BOSS)
+============================================================
+Format target di Godot : .ogg (durasi singkat, tanpa jeda hening di awal)
+Lisensi yang disarankan: CC0 / bebas royalti (Kenney.nl, Pixabay, Freesound, OpenGameArt)
+
+------------------------------------------------------------
+1. COUNTER ATTACK (EARTH CYCLE: EVADE -> BALIK KE MUSUH)
+------------------------------------------------------------
+[ ] evade.ogg
+    Momen    : Rock melakukan Evade / Dash menghindar
+    Karakter : Desiran angin cepat + sedikit gesekan batu/tanah (0.15 - 0.25 detik)
+    Keyword  : short whoosh, dash swoosh, dodge air whoosh, quick stone slide
+
+[ ] counter_catch.ogg
+    Momen    : Proyektil musuh berhasil ditangkap / diparry jadi cyan (paling penting)
+    Karakter : Suara parry/deflect kristal + energi sihir yang cerah & satisfying (0.2 - 0.35 detik)
+    Keyword  : magic parry, energy deflect, shield reflect chime, crystal ping magic, energy grab
+
+[ ] counter_throw.ogg
+    Momen    : Proyektil cyan otomatis melesat balik ke arah musuh/boss
+    Karakter : Hentakan / tembakan energi whoosh bernada agak tinggi (0.2 - 0.35 detik)
+    Keyword  : magic cast whoosh, energy shoot, spell launch, magic throw, energy blast short
+
+[ ] counter_hit_boss.ogg
+    Momen    : Proyektil pantulan menghantam Boss Tree
+    Karakter : Benturan berat kayu/batu + letupan energi (0.3 - 0.5 detik)
+    Keyword  : heavy wood impact, magic hit explosion, punch impact thud, tree hit crack
+
+[ ] evade_cooldown.ogg (Opsional)
+    Momen    : Tombol Evade ditekan saat masih cooldown
+    Karakter : Klik tumpul pelan (0.1 detik)
+    Keyword  : ui error soft, muted thud
+
+------------------------------------------------------------
+2. MEMBACA SCROLL (EARTH CYCLE AWAKENING)
+------------------------------------------------------------
+[ ] scroll_charge_loop.ogg
+    Momen    : Pemain menahan tombol interact di GoalPlaza (nada naik / loop)
+    Karakter : Dengungan energi magis naik perlahan
+    Keyword  : magic charge loop, power up charge rising
+
+[ ] scroll_absorb.ogg
+    Momen    : Cincin penuh -> kekuatan Earth Cycle masuk ke Rock
+    Karakter : Kilau penyerapan / chime kekuatan baru didapat
+    Keyword  : magic absorb, power up, level up chime
+
+------------------------------------------------------------
+3. BOSS TREE (LEVEL 2)
+------------------------------------------------------------
+[ ] boss_shoot.ogg
+    Momen    : Boss menembakkan proyektil oranye
+    Karakter : Ludahan / tembakan energi berat
+    Keyword  : spit projectile, energy shot, monster spit
+
+[ ] boss_defeated.ogg
+    Momen    : Boss kalah lalu retak dan tenggelam ke tanah
+    Karakter : Kayu berderak, retak, lalu ambruk
+    Keyword  : tree creak collapse, monster defeat, wood crumble
+
+[ ] boss_bgm.ogg
+    Momen    : Musik latar pertarungan Boss Level 2 (loop)
+    Karakter : Musik pertarungan hutan gelap / epic nature boss
+    Keyword  : boss battle loop, epic nature boss, dark forest boss music
+
+------------------------------------------------------------
+SUMBER REKOMENDASI (GRATIS / CC0)
+------------------------------------------------------------
+- Kenney.nl (Impact Sounds, Sci-Fi Sounds, RPG Audio, UI Audio)
+- Pixabay Sound Effects (pixabay.com/sound-effects)
+- Freesound.org (filter: Creative Commons 0)
+- OpenGameArt.org

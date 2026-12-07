@@ -72,7 +72,7 @@ func _ready() -> void:
 		return
 
 	_prompt.visible = false
-	_dialog = DialogBox.new()
+	_dialog = DialogBox.create()
 	_dialog.name = "GoddessDialogBox"
 	add_child(_dialog)
 	_dialog.finished.connect(_on_dialog_finished)

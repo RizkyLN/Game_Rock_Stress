@@ -11,6 +11,7 @@
 [ext_resource type="PackedScene" uid="uid://0cc2ro0lltev" path="res://Rock/asset/object/stairs/stairs_centerLeft.tscn" id="10_hrukd"]
 [ext_resource type="PackedScene" uid="uid://cahegnxwjeorr" path="res://Rock/asset/object/stairs/stairs_centerRight.tscn" id="12_urwya"]
 [ext_resource type="PackedScene" uid="uid://b45rrjkciej1r" path="res://Rock/asset/object/stairs/stairs_centerRight_mossy.tscn" id="13_utii4"]
+[ext_resource type="PackedScene" path="res://Rock/asset/boss/test_shooter.tscn" id="14_gv6pw"]
 [ext_resource type="PackedScene" uid="uid://cdmy7hwka05ut" path="res://player.tscn" id="14_p0riw"]
 [ext_resource type="PackedScene" uid="uid://cl2ryrl6edswv" path="res://Rock/asset/object/trees/tree_1.tscn" id="15_hrukd"]
 [ext_resource type="PackedScene" uid="uid://q00b0waxsijc" path="res://Rock/asset/object/goal/goal_plaza.tscn" id="15_i7vyc"]
@@ -913,7 +914,7 @@ size = Vector2(64, 1500)
 [node name="Level1" type="Node2D" unique_id=1949784578]
 
 [node name="start_point" type="Marker2D" parent="." unique_id=1299916349]
-position = Vector2(533, 332)
+position = Vector2(-41, 558)
 
 [node name="world" type="Node2D" parent="." unique_id=1291146026]
 
@@ -1057,7 +1058,6 @@ Sebab bumi tak pernah melupakan, dan alam tak pernah membiarkan keseimbangan ter
 
 Apa yang datang, akan kembali.
 Demikianlah hukum siklus bumi."
-always_show_memory = true
 memory_portrait = "uid://ciqg2pps3hqp3"
 
 [node name="stairs_centerRight" parent="world/ground" unique_id=1592382227 instance=ExtResource("12_urwya")]
@@ -1065,6 +1065,9 @@ position = Vector2(-160, 80)
 
 [node name="stairs_centerRight_mossy" parent="world/ground" unique_id=1026542347 instance=ExtResource("13_utii4")]
 position = Vector2(544, -336)
+
+[node name="TestShooter" parent="world/ground" unique_id=1394437962 instance=ExtResource("14_gv6pw")]
+position = Vector2(-243, 512)
 
 [node name="objects" type="Node2D" parent="world" unique_id=1357226341]
 y_sort_enabled = true

@@ -10,6 +10,7 @@ signal skipped
 var portrait_override_path: String = ""
 var portrait_override_frames: int = 1
 
+const SCENE_PATH := "res://Rock/asset/ui/dialog_box.tscn"
 const KIT_DIALOG := "res://Rock/asset/ui/ui_kit_dialog/dialog/"
 const KIT_PORTRAIT := "res://Rock/asset/ui/ui_kit_dialog/portraits/"
 const FONT_PATH := "res://Rock/asset/ui/ui_kit/font/pixel_font_1x.fnt"
@@ -51,14 +52,38 @@ var _dot_off_tex: Texture2D
 var _is_open: bool = false
 
 
+static func create() -> DialogBox:
+	if ResourceLoader.exists(SCENE_PATH):
+		return (load(SCENE_PATH) as PackedScene).instantiate() as DialogBox
+	return DialogBox.new()
+
+
 func _ready() -> void:
 	layer = 15
 	process_mode = Node.PROCESS_MODE_ALWAYS
-	_build_ui()
+	if has_node("DialogRoot"):
+		_bind_scene_nodes()
+	else:
+		_build_ui()
+		get_viewport().size_changed.connect(_layout)
+		_layout()
 	_build_sfx()
-	get_viewport().size_changed.connect(_layout)
-	_layout()
 	_root.visible = false
+
+
+func _bind_scene_nodes() -> void:
+	_root = $DialogRoot
+	_panel = $DialogRoot/Panel
+	_nameplate = $DialogRoot/Panel/Nameplate
+	_name_label = $DialogRoot/Panel/Nameplate/NameLabel
+	_portrait_frame = $DialogRoot/Panel/PortraitFrame
+	_portrait = $DialogRoot/Panel/Portrait
+	_text_label = $DialogRoot/Panel/TextLabel
+	_dots_box = $DialogRoot/Panel/DotsBox
+	_next_arrow = $DialogRoot/Panel/NextArrow
+	_skip_btn = $DialogRoot/Panel/BtnSkip
+	if _skip_btn and not _skip_btn.pressed.is_connected(_on_skip_pressed):
+		_skip_btn.pressed.connect(_on_skip_pressed)
 
 
 func _build_sfx() -> void:

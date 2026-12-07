@@ -25,7 +25,7 @@ func _ready() -> void:
 	if not enabled or Engine.is_editor_hint():
 		return
 
-	_dialog = DialogBox.new()
+	_dialog = DialogBox.create()
 	_dialog.name = "TutorialDialogBox"
 	add_child(_dialog)
 	_dialog.skipped.connect(_on_tutorial_skipped)

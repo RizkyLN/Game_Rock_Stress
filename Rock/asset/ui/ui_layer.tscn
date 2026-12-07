@@ -1,8 +1,1156 @@
 [gd_scene format=3 uid="uid://rjwc7lbmxffw"]
 
 [ext_resource type="Script" uid="uid://b5lbrlaei0he" path="res://Rock/asset/ui/ui_layer.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://Rock/asset/ui/ui_kit_part2/toast/toast_checkpoint.png" id="2_toast"]
+[ext_resource type="Texture2D" path="res://Rock/asset/ui/ui_kit/icon_buttons/iconbtn_settings_normal.png" id="3_gear_n"]
+[ext_resource type="Texture2D" path="res://Rock/asset/ui/ui_kit/icon_buttons/iconbtn_settings_hover.png" id="4_gear_h"]
+[ext_resource type="Texture2D" path="res://Rock/asset/ui/ui_kit/icon_buttons/iconbtn_settings_pressed.png" id="5_gear_p"]
+[ext_resource type="Texture2D" path="res://Rock/asset/ui/ui_kit/panels/panel_popup.png" id="6_panel"]
+[ext_resource type="Texture2D" path="res://Rock/asset/ui/ui_kit_part2/panels/panel_header_brown.png" id="7_hdr_brown"]
+[ext_resource type="Texture2D" path="res://Rock/asset/ui/ui_kit_part2/panels/panel_header_red.png" id="8_hdr_red"]
+[ext_resource type="Texture2D" path="res://Rock/asset/ui/ui_kit_part2/panels/panel_header_green.png" id="9_hdr_green"]
+[ext_resource type="FontFile" path="res://Rock/asset/ui/ui_kit/font/pixel_font_2x.fnt" id="10_font2x"]
+[ext_resource type="FontFile" path="res://Rock/asset/ui/ui_kit/font/pixel_font_1x.fnt" id="11_font1x"]
+[ext_resource type="Texture2D" path="res://Rock/asset/ui/ui_kit/icons/icon_close_12.png" id="12_ic_close"]
+[ext_resource type="Texture2D" path="res://Rock/asset/ui/ui_kit/icons/icon_music_12.png" id="13_ic_music"]
+[ext_resource type="Texture2D" path="res://Rock/asset/ui/ui_kit/icons/icon_guide_12.png" id="14_ic_guide"]
+[ext_resource type="Texture2D" path="res://Rock/asset/ui/ui_kit/icons/icon_exit_12.png" id="15_ic_exit"]
+[ext_resource type="Texture2D" path="res://Rock/asset/ui/ui_kit/icons/icon_check_12.png" id="16_ic_check"]
+[ext_resource type="Texture2D" path="res://Rock/asset/ui/ui_kit_part2/icons/icon_retry_12.png" id="17_ic_retry"]
+[ext_resource type="Texture2D" path="res://Rock/asset/ui/ui_kit/icons/icon_back_12.png" id="34_ic_back"]
+[ext_resource type="Texture2D" path="res://Rock/asset/ui/ui_kit/toggle/toggle_off.png" id="18_tog_off"]
+[ext_resource type="Texture2D" path="res://Rock/asset/ui/ui_kit/toggle/toggle_on.png" id="19_tog_on"]
+[ext_resource type="Texture2D" path="res://Rock/asset/ui/ui_kit_part2/popups_art/gameover_rock_cracked.png" id="20_cracked"]
+[ext_resource type="Texture2D" path="res://Rock/asset/ui/ui_kit_part2/stars/star_big_full.png" id="21_star_full"]
+[ext_resource type="Texture2D" path="res://Rock/asset/ui/ui_kit/buttons/btn_primary_normal.png" id="22_pri_n"]
+[ext_resource type="Texture2D" path="res://Rock/asset/ui/ui_kit/buttons/btn_primary_hover.png" id="23_pri_h"]
+[ext_resource type="Texture2D" path="res://Rock/asset/ui/ui_kit/buttons/btn_primary_pressed.png" id="24_pri_p"]
+[ext_resource type="Texture2D" path="res://Rock/asset/ui/ui_kit/buttons/btn_primary_disabled.png" id="25_pri_d"]
+[ext_resource type="Texture2D" path="res://Rock/asset/ui/ui_kit/buttons/btn_neutral_normal.png" id="26_neu_n"]
+[ext_resource type="Texture2D" path="res://Rock/asset/ui/ui_kit/buttons/btn_neutral_hover.png" id="27_neu_h"]
+[ext_resource type="Texture2D" path="res://Rock/asset/ui/ui_kit/buttons/btn_neutral_pressed.png" id="28_neu_p"]
+[ext_resource type="Texture2D" path="res://Rock/asset/ui/ui_kit/buttons/btn_neutral_disabled.png" id="29_neu_d"]
+[ext_resource type="Texture2D" path="res://Rock/asset/ui/ui_kit/buttons/btn_danger_normal.png" id="30_dng_n"]
+[ext_resource type="Texture2D" path="res://Rock/asset/ui/ui_kit/buttons/btn_danger_hover.png" id="31_dng_h"]
+[ext_resource type="Texture2D" path="res://Rock/asset/ui/ui_kit/buttons/btn_danger_pressed.png" id="32_dng_p"]
+[ext_resource type="Texture2D" path="res://Rock/asset/ui/ui_kit/buttons/btn_danger_disabled.png" id="33_dng_d"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBox_pri_n"]
+content_margin_left = 2.0
+content_margin_top = 0.0
+content_margin_right = 2.0
+content_margin_bottom = 2.0
+texture = ExtResource("22_pri_n")
+texture_margin_left = 4.0
+texture_margin_top = 4.0
+texture_margin_right = 4.0
+texture_margin_bottom = 6.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBox_pri_h"]
+content_margin_left = 2.0
+content_margin_top = 0.0
+content_margin_right = 2.0
+content_margin_bottom = 2.0
+texture = ExtResource("23_pri_h")
+texture_margin_left = 4.0
+texture_margin_top = 4.0
+texture_margin_right = 4.0
+texture_margin_bottom = 6.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBox_pri_p"]
+content_margin_left = 2.0
+content_margin_top = 0.0
+content_margin_right = 2.0
+content_margin_bottom = 2.0
+texture = ExtResource("24_pri_p")
+texture_margin_left = 4.0
+texture_margin_top = 4.0
+texture_margin_right = 4.0
+texture_margin_bottom = 6.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBox_pri_d"]
+content_margin_left = 2.0
+content_margin_top = 0.0
+content_margin_right = 2.0
+content_margin_bottom = 2.0
+texture = ExtResource("25_pri_d")
+texture_margin_left = 4.0
+texture_margin_top = 4.0
+texture_margin_right = 4.0
+texture_margin_bottom = 6.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBox_neu_n"]
+content_margin_left = 2.0
+content_margin_top = 0.0
+content_margin_right = 2.0
+content_margin_bottom = 2.0
+texture = ExtResource("26_neu_n")
+texture_margin_left = 4.0
+texture_margin_top = 4.0
+texture_margin_right = 4.0
+texture_margin_bottom = 6.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBox_neu_h"]
+content_margin_left = 2.0
+content_margin_top = 0.0
+content_margin_right = 2.0
+content_margin_bottom = 2.0
+texture = ExtResource("27_neu_h")
+texture_margin_left = 4.0
+texture_margin_top = 4.0
+texture_margin_right = 4.0
+texture_margin_bottom = 6.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBox_neu_p"]
+content_margin_left = 2.0
+content_margin_top = 0.0
+content_margin_right = 2.0
+content_margin_bottom = 2.0
+texture = ExtResource("28_neu_p")
+texture_margin_left = 4.0
+texture_margin_top = 4.0
+texture_margin_right = 4.0
+texture_margin_bottom = 6.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBox_neu_d"]
+content_margin_left = 2.0
+content_margin_top = 0.0
+content_margin_right = 2.0
+content_margin_bottom = 2.0
+texture = ExtResource("29_neu_d")
+texture_margin_left = 4.0
+texture_margin_top = 4.0
+texture_margin_right = 4.0
+texture_margin_bottom = 6.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBox_dng_n"]
+content_margin_left = 2.0
+content_margin_top = 0.0
+content_margin_right = 2.0
+content_margin_bottom = 2.0
+texture = ExtResource("30_dng_n")
+texture_margin_left = 4.0
+texture_margin_top = 4.0
+texture_margin_right = 4.0
+texture_margin_bottom = 6.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBox_dng_h"]
+content_margin_left = 2.0
+content_margin_top = 0.0
+content_margin_right = 2.0
+content_margin_bottom = 2.0
+texture = ExtResource("31_dng_h")
+texture_margin_left = 4.0
+texture_margin_top = 4.0
+texture_margin_right = 4.0
+texture_margin_bottom = 6.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBox_dng_p"]
+content_margin_left = 2.0
+content_margin_top = 0.0
+content_margin_right = 2.0
+content_margin_bottom = 2.0
+texture = ExtResource("32_dng_p")
+texture_margin_left = 4.0
+texture_margin_top = 4.0
+texture_margin_right = 4.0
+texture_margin_bottom = 6.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBox_dng_d"]
+content_margin_left = 2.0
+content_margin_top = 0.0
+content_margin_right = 2.0
+content_margin_bottom = 2.0
+texture = ExtResource("33_dng_d")
+texture_margin_left = 4.0
+texture_margin_top = 4.0
+texture_margin_right = 4.0
+texture_margin_bottom = 6.0
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_focus"]
 
 [node name="UILayer" type="CanvasLayer" unique_id=816093406]
 layer = 10
 script = ExtResource("1_script")
 click_volume_db = 6.5
+
+[node name="ToastCheckpoint" type="TextureRect" parent="."]
+visible = false
+texture_filter = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -182.0
+offset_top = 12.0
+offset_right = 182.0
+offset_bottom = 68.0
+grow_horizontal = 2
+mouse_filter = 2
+texture = ExtResource("2_toast")
+expand_mode = 1
+
+[node name="GearButton" type="TextureButton" parent="."]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -68.0
+offset_top = 16.0
+offset_right = -42.0
+offset_bottom = 42.0
+grow_horizontal = 0
+scale = Vector2(2, 2)
+focus_mode = 0
+texture_normal = ExtResource("3_gear_n")
+texture_pressed = ExtResource("5_gear_p")
+texture_hover = ExtResource("4_gear_h")
+
+[node name="Dim" type="ColorRect" parent="."]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.55)
+
+[node name="SettingsPopup" type="Control" parent="."]
+visible = false
+layout_mode = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -212.0
+offset_top = -172.0
+offset_right = 0.0
+offset_bottom = 0.0
+scale = Vector2(2, 2)
+
+[node name="PanelBg" type="NinePatchRect" parent="SettingsPopup"]
+layout_mode = 0
+offset_right = 212.0
+offset_bottom = 172.0
+texture = ExtResource("6_panel")
+patch_margin_left = 5
+patch_margin_top = 5
+patch_margin_right = 5
+patch_margin_bottom = 5
+
+[node name="HeaderBg" type="NinePatchRect" parent="SettingsPopup"]
+layout_mode = 0
+offset_left = 3.0
+offset_top = 3.0
+offset_right = 209.0
+offset_bottom = 25.0
+texture = ExtResource("7_hdr_brown")
+patch_margin_left = 4
+patch_margin_top = 4
+patch_margin_right = 4
+patch_margin_bottom = 4
+
+[node name="HeaderTitle" type="Label" parent="SettingsPopup"]
+layout_mode = 0
+offset_left = 3.0
+offset_top = 3.0
+offset_right = 209.0
+offset_bottom = 25.0
+theme_override_colors/font_color = Color(0.956863, 0.933333, 0.862745, 1)
+theme_override_fonts/font = ExtResource("10_font2x")
+theme_override_font_sizes/font_size = 16
+text = "SETTINGS"
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+
+[node name="BtnClose" type="Button" parent="SettingsPopup"]
+layout_mode = 0
+offset_left = 189.0
+offset_top = 4.0
+offset_right = 208.0
+offset_bottom = 23.0
+focus_mode = 0
+theme_override_styles/normal = SubResource("StyleBox_dng_n")
+theme_override_styles/pressed = SubResource("StyleBox_dng_p")
+theme_override_styles/hover = SubResource("StyleBox_dng_h")
+theme_override_styles/disabled = SubResource("StyleBox_dng_d")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_focus")
+
+[node name="Icon" type="TextureRect" parent="SettingsPopup/BtnClose"]
+layout_mode = 0
+offset_left = 3.0
+offset_top = 2.0
+offset_right = 16.0
+offset_bottom = 15.0
+mouse_filter = 2
+texture = ExtResource("12_ic_close")
+stretch_mode = 3
+
+[node name="MusicIcon" type="TextureRect" parent="SettingsPopup"]
+layout_mode = 0
+offset_left = 18.0
+offset_top = 44.0
+offset_right = 31.0
+offset_bottom = 57.0
+mouse_filter = 2
+texture = ExtResource("13_ic_music")
+
+[node name="MusicLabel" type="Label" parent="SettingsPopup"]
+layout_mode = 0
+offset_left = 37.0
+offset_top = 40.0
+offset_right = 137.0
+offset_bottom = 60.0
+theme_override_colors/font_color = Color(0.956863, 0.933333, 0.862745, 1)
+theme_override_fonts/font = ExtResource("10_font2x")
+theme_override_font_sizes/font_size = 16
+text = "MUSIC"
+vertical_alignment = 1
+clip_text = true
+
+[node name="MusicToggle" type="TextureButton" parent="SettingsPopup"]
+layout_mode = 0
+offset_left = 149.0
+offset_top = 39.0
+offset_right = 193.0
+offset_bottom = 61.0
+focus_mode = 0
+toggle_mode = true
+button_pressed = true
+texture_normal = ExtResource("18_tog_off")
+texture_pressed = ExtResource("19_tog_on")
+
+[node name="Divider" type="ColorRect" parent="SettingsPopup"]
+layout_mode = 0
+offset_left = 14.0
+offset_top = 74.0
+offset_right = 198.0
+offset_bottom = 75.0
+mouse_filter = 2
+color = Color(0.164706, 0.101961, 0.062745, 1)
+
+[node name="BtnGuide" type="Button" parent="SettingsPopup"]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 90.0
+offset_right = 192.0
+offset_bottom = 118.0
+focus_mode = 0
+theme_override_styles/normal = SubResource("StyleBox_neu_n")
+theme_override_styles/pressed = SubResource("StyleBox_neu_p")
+theme_override_styles/hover = SubResource("StyleBox_neu_h")
+theme_override_styles/disabled = SubResource("StyleBox_neu_d")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_focus")
+
+[node name="HBox" type="HBoxContainer" parent="SettingsPopup/BtnGuide"]
+layout_mode = 0
+offset_left = 2.0
+offset_right = 170.0
+offset_bottom = 26.0
+mouse_filter = 2
+theme_override_constants/separation = 4
+alignment = 1
+
+[node name="Icon" type="TextureRect" parent="SettingsPopup/BtnGuide/HBox"]
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("14_ic_guide")
+stretch_mode = 3
+
+[node name="Label" type="Label" parent="SettingsPopup/BtnGuide/HBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.956863, 0.933333, 0.862745, 1)
+theme_override_fonts/font = ExtResource("10_font2x")
+theme_override_font_sizes/font_size = 16
+text = "GUIDE"
+vertical_alignment = 1
+
+[node name="BtnExit" type="Button" parent="SettingsPopup"]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 126.0
+offset_right = 192.0
+offset_bottom = 154.0
+focus_mode = 0
+theme_override_styles/normal = SubResource("StyleBox_dng_n")
+theme_override_styles/pressed = SubResource("StyleBox_dng_p")
+theme_override_styles/hover = SubResource("StyleBox_dng_h")
+theme_override_styles/disabled = SubResource("StyleBox_dng_d")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_focus")
+
+[node name="HBox" type="HBoxContainer" parent="SettingsPopup/BtnExit"]
+layout_mode = 0
+offset_left = 2.0
+offset_right = 170.0
+offset_bottom = 26.0
+mouse_filter = 2
+theme_override_constants/separation = 4
+alignment = 1
+
+[node name="Icon" type="TextureRect" parent="SettingsPopup/BtnExit/HBox"]
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("15_ic_exit")
+stretch_mode = 3
+
+[node name="Label" type="Label" parent="SettingsPopup/BtnExit/HBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.956863, 0.933333, 0.862745, 1)
+theme_override_fonts/font = ExtResource("10_font2x")
+theme_override_font_sizes/font_size = 16
+text = "EXIT"
+vertical_alignment = 1
+
+[node name="GuidePopup" type="Control" parent="."]
+visible = false
+layout_mode = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -328.0
+offset_top = -188.0
+offset_right = 0.0
+offset_bottom = 0.0
+scale = Vector2(2, 2)
+
+[node name="PanelBg" type="NinePatchRect" parent="GuidePopup"]
+layout_mode = 0
+offset_right = 328.0
+offset_bottom = 188.0
+texture = ExtResource("6_panel")
+patch_margin_left = 5
+patch_margin_top = 5
+patch_margin_right = 5
+patch_margin_bottom = 5
+
+[node name="HeaderBg" type="NinePatchRect" parent="GuidePopup"]
+layout_mode = 0
+offset_left = 3.0
+offset_top = 3.0
+offset_right = 325.0
+offset_bottom = 25.0
+texture = ExtResource("7_hdr_brown")
+patch_margin_left = 4
+patch_margin_top = 4
+patch_margin_right = 4
+patch_margin_bottom = 4
+
+[node name="HeaderTitle" type="Label" parent="GuidePopup"]
+layout_mode = 0
+offset_left = 3.0
+offset_top = 3.0
+offset_right = 325.0
+offset_bottom = 25.0
+theme_override_colors/font_color = Color(0.956863, 0.933333, 0.862745, 1)
+theme_override_fonts/font = ExtResource("10_font2x")
+theme_override_font_sizes/font_size = 16
+text = "GUIDE"
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+
+[node name="BtnClose" type="Button" parent="GuidePopup"]
+layout_mode = 0
+offset_left = 305.0
+offset_top = 4.0
+offset_right = 324.0
+offset_bottom = 23.0
+focus_mode = 0
+theme_override_styles/normal = SubResource("StyleBox_dng_n")
+theme_override_styles/pressed = SubResource("StyleBox_dng_p")
+theme_override_styles/hover = SubResource("StyleBox_dng_h")
+theme_override_styles/disabled = SubResource("StyleBox_dng_d")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_focus")
+
+[node name="Icon" type="TextureRect" parent="GuidePopup/BtnClose"]
+layout_mode = 0
+offset_left = 3.0
+offset_top = 2.0
+offset_right = 16.0
+offset_bottom = 15.0
+mouse_filter = 2
+texture = ExtResource("12_ic_close")
+stretch_mode = 3
+
+[node name="Line1" type="Label" parent="GuidePopup"]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 35.0
+offset_right = 308.0
+offset_bottom = 48.0
+theme_override_colors/font_color = Color(0.94902, 0.827451, 0.419608, 1)
+theme_override_fonts/font = ExtResource("11_font1x")
+theme_override_font_sizes/font_size = 8
+text = "HOW TO PLAY"
+vertical_alignment = 1
+clip_text = true
+
+[node name="Line2" type="Label" parent="GuidePopup"]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 62.0
+offset_right = 308.0
+offset_bottom = 75.0
+theme_override_colors/font_color = Color(0.94902, 0.827451, 0.419608, 1)
+theme_override_fonts/font = ExtResource("11_font1x")
+theme_override_font_sizes/font_size = 8
+text = "MOVE"
+vertical_alignment = 1
+clip_text = true
+
+[node name="Line3" type="Label" parent="GuidePopup"]
+layout_mode = 0
+offset_left = 28.0
+offset_top = 75.0
+offset_right = 316.0
+offset_bottom = 88.0
+theme_override_colors/font_color = Color(0.956863, 0.933333, 0.862745, 1)
+theme_override_fonts/font = ExtResource("11_font1x")
+theme_override_font_sizes/font_size = 8
+text = "ANDROID: ANALOG STICK"
+vertical_alignment = 1
+clip_text = true
+
+[node name="Line4" type="Label" parent="GuidePopup"]
+layout_mode = 0
+offset_left = 28.0
+offset_top = 88.0
+offset_right = 316.0
+offset_bottom = 101.0
+theme_override_colors/font_color = Color(0.956863, 0.933333, 0.862745, 1)
+theme_override_fonts/font = ExtResource("11_font1x")
+theme_override_font_sizes/font_size = 8
+text = "PC: WASD"
+vertical_alignment = 1
+clip_text = true
+
+[node name="Line5" type="Label" parent="GuidePopup"]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 101.0
+offset_right = 308.0
+offset_bottom = 114.0
+theme_override_colors/font_color = Color(0.94902, 0.827451, 0.419608, 1)
+theme_override_fonts/font = ExtResource("11_font1x")
+theme_override_font_sizes/font_size = 8
+text = "GOAL"
+vertical_alignment = 1
+clip_text = true
+
+[node name="Line6" type="Label" parent="GuidePopup"]
+layout_mode = 0
+offset_left = 28.0
+offset_top = 114.0
+offset_right = 316.0
+offset_bottom = 127.0
+theme_override_colors/font_color = Color(0.956863, 0.933333, 0.862745, 1)
+theme_override_fonts/font = ExtResource("11_font1x")
+theme_override_font_sizes/font_size = 8
+text = "REACH THE END OF THE LEVEL"
+vertical_alignment = 1
+clip_text = true
+
+[node name="Line7" type="Label" parent="GuidePopup"]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 127.0
+offset_right = 308.0
+offset_bottom = 140.0
+theme_override_colors/font_color = Color(0.94902, 0.827451, 0.419608, 1)
+theme_override_fonts/font = ExtResource("11_font1x")
+theme_override_font_sizes/font_size = 8
+text = "TIP"
+vertical_alignment = 1
+clip_text = true
+
+[node name="Line8" type="Label" parent="GuidePopup"]
+layout_mode = 0
+offset_left = 28.0
+offset_top = 140.0
+offset_right = 316.0
+offset_bottom = 153.0
+theme_override_colors/font_color = Color(0.956863, 0.933333, 0.862745, 1)
+theme_override_fonts/font = ExtResource("11_font1x")
+theme_override_font_sizes/font_size = 8
+text = "ROOTS AND TRAPS HIDE IN THE GRASS"
+vertical_alignment = 1
+clip_text = true
+
+[node name="Line9" type="Label" parent="GuidePopup"]
+layout_mode = 0
+offset_left = 28.0
+offset_top = 153.0
+offset_right = 316.0
+offset_bottom = 166.0
+theme_override_colors/font_color = Color(0.956863, 0.933333, 0.862745, 1)
+theme_override_fonts/font = ExtResource("11_font1x")
+theme_override_font_sizes/font_size = 8
+text = "KEEP MOVING!"
+vertical_alignment = 1
+clip_text = true
+
+[node name="ConfirmPopup" type="Control" parent="."]
+visible = false
+layout_mode = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -200.0
+offset_top = -109.0
+offset_right = 0.0
+offset_bottom = 0.0
+scale = Vector2(2, 2)
+
+[node name="PanelBg" type="NinePatchRect" parent="ConfirmPopup"]
+layout_mode = 0
+offset_right = 200.0
+offset_bottom = 109.0
+texture = ExtResource("6_panel")
+patch_margin_left = 5
+patch_margin_top = 5
+patch_margin_right = 5
+patch_margin_bottom = 5
+
+[node name="HeaderBg" type="NinePatchRect" parent="ConfirmPopup"]
+layout_mode = 0
+offset_left = 3.0
+offset_top = 3.0
+offset_right = 197.0
+offset_bottom = 25.0
+texture = ExtResource("8_hdr_red")
+patch_margin_left = 4
+patch_margin_top = 4
+patch_margin_right = 4
+patch_margin_bottom = 4
+
+[node name="HeaderTitle" type="Label" parent="ConfirmPopup"]
+layout_mode = 0
+offset_left = 3.0
+offset_top = 3.0
+offset_right = 197.0
+offset_bottom = 25.0
+theme_override_colors/font_color = Color(0.956863, 0.933333, 0.862745, 1)
+theme_override_fonts/font = ExtResource("10_font2x")
+theme_override_font_sizes/font_size = 16
+text = "QUIT GAME?"
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+
+[node name="SubLabel1" type="Label" parent="ConfirmPopup"]
+layout_mode = 0
+offset_top = 36.0
+offset_right = 200.0
+offset_bottom = 50.0
+theme_override_colors/font_color = Color(0.956863, 0.933333, 0.862745, 1)
+theme_override_fonts/font = ExtResource("11_font1x")
+theme_override_font_sizes/font_size = 8
+text = "LEAVE THE GAME?"
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+
+[node name="SubLabel2" type="Label" parent="ConfirmPopup"]
+layout_mode = 0
+offset_top = 50.0
+offset_right = 200.0
+offset_bottom = 64.0
+theme_override_colors/font_color = Color(0.545098, 0.498039, 0.431373, 1)
+theme_override_fonts/font = ExtResource("11_font1x")
+theme_override_font_sizes/font_size = 8
+text = "PROGRESS WILL BE LOST"
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+
+[node name="BtnYes" type="Button" parent="ConfirmPopup"]
+layout_mode = 0
+offset_left = 15.0
+offset_top = 72.0
+offset_right = 97.0
+offset_bottom = 100.0
+focus_mode = 0
+theme_override_styles/normal = SubResource("StyleBox_dng_n")
+theme_override_styles/pressed = SubResource("StyleBox_dng_p")
+theme_override_styles/hover = SubResource("StyleBox_dng_h")
+theme_override_styles/disabled = SubResource("StyleBox_dng_d")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_focus")
+
+[node name="HBox" type="HBoxContainer" parent="ConfirmPopup/BtnYes"]
+layout_mode = 0
+offset_left = 2.0
+offset_right = 80.0
+offset_bottom = 26.0
+mouse_filter = 2
+theme_override_constants/separation = 4
+alignment = 1
+
+[node name="Icon" type="TextureRect" parent="ConfirmPopup/BtnYes/HBox"]
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("16_ic_check")
+stretch_mode = 3
+
+[node name="Label" type="Label" parent="ConfirmPopup/BtnYes/HBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.956863, 0.933333, 0.862745, 1)
+theme_override_fonts/font = ExtResource("10_font2x")
+theme_override_font_sizes/font_size = 16
+text = "YES"
+vertical_alignment = 1
+
+[node name="BtnNo" type="Button" parent="ConfirmPopup"]
+layout_mode = 0
+offset_left = 103.0
+offset_top = 72.0
+offset_right = 185.0
+offset_bottom = 100.0
+focus_mode = 0
+theme_override_styles/normal = SubResource("StyleBox_neu_n")
+theme_override_styles/pressed = SubResource("StyleBox_neu_p")
+theme_override_styles/hover = SubResource("StyleBox_neu_h")
+theme_override_styles/disabled = SubResource("StyleBox_neu_d")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_focus")
+
+[node name="HBox" type="HBoxContainer" parent="ConfirmPopup/BtnNo"]
+layout_mode = 0
+offset_left = 2.0
+offset_right = 80.0
+offset_bottom = 26.0
+mouse_filter = 2
+theme_override_constants/separation = 4
+alignment = 1
+
+[node name="Icon" type="TextureRect" parent="ConfirmPopup/BtnNo/HBox"]
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("12_ic_close")
+stretch_mode = 3
+
+[node name="Label" type="Label" parent="ConfirmPopup/BtnNo/HBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.956863, 0.933333, 0.862745, 1)
+theme_override_fonts/font = ExtResource("10_font2x")
+theme_override_font_sizes/font_size = 16
+text = "NO"
+vertical_alignment = 1
+
+[node name="GameOverPopup" type="Control" parent="."]
+visible = false
+layout_mode = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -228.0
+offset_top = -195.0
+offset_right = 0.0
+offset_bottom = 0.0
+scale = Vector2(2, 2)
+
+[node name="PanelBg" type="NinePatchRect" parent="GameOverPopup"]
+layout_mode = 0
+offset_right = 228.0
+offset_bottom = 195.0
+texture = ExtResource("6_panel")
+patch_margin_left = 5
+patch_margin_top = 5
+patch_margin_right = 5
+patch_margin_bottom = 5
+
+[node name="HeaderBg" type="NinePatchRect" parent="GameOverPopup"]
+layout_mode = 0
+offset_left = 3.0
+offset_top = 3.0
+offset_right = 225.0
+offset_bottom = 25.0
+texture = ExtResource("8_hdr_red")
+patch_margin_left = 4
+patch_margin_top = 4
+patch_margin_right = 4
+patch_margin_bottom = 4
+
+[node name="HeaderTitle" type="Label" parent="GameOverPopup"]
+layout_mode = 0
+offset_left = 3.0
+offset_top = 3.0
+offset_right = 225.0
+offset_bottom = 25.0
+theme_override_colors/font_color = Color(0.956863, 0.933333, 0.862745, 1)
+theme_override_fonts/font = ExtResource("10_font2x")
+theme_override_font_sizes/font_size = 16
+text = "GAME OVER"
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+
+[node name="ArtBacking" type="ColorRect" parent="GameOverPopup"]
+layout_mode = 0
+offset_left = 76.0
+offset_top = 34.0
+offset_right = 152.0
+offset_bottom = 96.0
+mouse_filter = 2
+color = Color(0.180392, 0.113725, 0.078431, 1)
+
+[node name="RockCracked" type="TextureRect" parent="GameOverPopup"]
+layout_mode = 0
+offset_left = 82.5
+offset_top = 38.5
+offset_right = 145.5
+offset_bottom = 91.5
+mouse_filter = 2
+texture = ExtResource("20_cracked")
+
+[node name="TryAgainLabel" type="Label" parent="GameOverPopup"]
+layout_mode = 0
+offset_top = 101.0
+offset_right = 228.0
+offset_bottom = 115.0
+theme_override_colors/font_color = Color(0.94902, 0.827451, 0.419608, 1)
+theme_override_fonts/font = ExtResource("11_font1x")
+theme_override_font_sizes/font_size = 8
+text = "TRY AGAIN?"
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+
+[node name="BtnRetry" type="Button" parent="GameOverPopup"]
+layout_mode = 0
+offset_left = 19.0
+offset_top = 121.0
+offset_right = 209.0
+offset_bottom = 149.0
+focus_mode = 0
+theme_override_styles/normal = SubResource("StyleBox_pri_n")
+theme_override_styles/pressed = SubResource("StyleBox_pri_p")
+theme_override_styles/hover = SubResource("StyleBox_pri_h")
+theme_override_styles/disabled = SubResource("StyleBox_pri_d")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_focus")
+
+[node name="HBox" type="HBoxContainer" parent="GameOverPopup/BtnRetry"]
+layout_mode = 0
+offset_left = 2.0
+offset_right = 188.0
+offset_bottom = 26.0
+mouse_filter = 2
+theme_override_constants/separation = 4
+alignment = 1
+
+[node name="Icon" type="TextureRect" parent="GameOverPopup/BtnRetry/HBox"]
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("17_ic_retry")
+stretch_mode = 3
+
+[node name="Label" type="Label" parent="GameOverPopup/BtnRetry/HBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.956863, 0.933333, 0.862745, 1)
+theme_override_fonts/font = ExtResource("10_font2x")
+theme_override_font_sizes/font_size = 16
+text = "RETRY"
+vertical_alignment = 1
+
+[node name="BtnBack" type="Button" parent="GameOverPopup"]
+layout_mode = 0
+offset_left = 19.0
+offset_top = 157.0
+offset_right = 110.0
+offset_bottom = 185.0
+focus_mode = 0
+theme_override_styles/normal = SubResource("StyleBox_neu_n")
+theme_override_styles/pressed = SubResource("StyleBox_neu_p")
+theme_override_styles/hover = SubResource("StyleBox_neu_h")
+theme_override_styles/disabled = SubResource("StyleBox_neu_d")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_focus")
+
+[node name="HBox" type="HBoxContainer" parent="GameOverPopup/BtnBack"]
+layout_mode = 0
+offset_left = 2.0
+offset_right = 89.0
+offset_bottom = 26.0
+mouse_filter = 2
+theme_override_constants/separation = 4
+alignment = 1
+
+[node name="Icon" type="TextureRect" parent="GameOverPopup/BtnBack/HBox"]
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("34_ic_back")
+stretch_mode = 3
+
+[node name="Label" type="Label" parent="GameOverPopup/BtnBack/HBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.956863, 0.933333, 0.862745, 1)
+theme_override_fonts/font = ExtResource("10_font2x")
+theme_override_font_sizes/font_size = 16
+text = "BACK"
+vertical_alignment = 1
+
+[node name="BtnExit" type="Button" parent="GameOverPopup"]
+layout_mode = 0
+offset_left = 118.0
+offset_top = 157.0
+offset_right = 209.0
+offset_bottom = 185.0
+focus_mode = 0
+theme_override_styles/normal = SubResource("StyleBox_dng_n")
+theme_override_styles/pressed = SubResource("StyleBox_dng_p")
+theme_override_styles/hover = SubResource("StyleBox_dng_h")
+theme_override_styles/disabled = SubResource("StyleBox_dng_d")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_focus")
+
+[node name="HBox" type="HBoxContainer" parent="GameOverPopup/BtnExit"]
+layout_mode = 0
+offset_left = 2.0
+offset_right = 89.0
+offset_bottom = 26.0
+mouse_filter = 2
+theme_override_constants/separation = 4
+alignment = 1
+
+[node name="Icon" type="TextureRect" parent="GameOverPopup/BtnExit/HBox"]
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("15_ic_exit")
+stretch_mode = 3
+
+[node name="Label" type="Label" parent="GameOverPopup/BtnExit/HBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.956863, 0.933333, 0.862745, 1)
+theme_override_fonts/font = ExtResource("10_font2x")
+theme_override_font_sizes/font_size = 16
+text = "EXIT"
+vertical_alignment = 1
+
+[node name="LevelClearedPopup" type="Control" parent="."]
+visible = false
+layout_mode = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -228.0
+offset_top = -192.0
+offset_right = 0.0
+offset_bottom = 0.0
+scale = Vector2(2, 2)
+
+[node name="PanelBg" type="NinePatchRect" parent="LevelClearedPopup"]
+layout_mode = 0
+offset_right = 228.0
+offset_bottom = 192.0
+texture = ExtResource("6_panel")
+patch_margin_left = 5
+patch_margin_top = 5
+patch_margin_right = 5
+patch_margin_bottom = 5
+
+[node name="HeaderBg" type="NinePatchRect" parent="LevelClearedPopup"]
+layout_mode = 0
+offset_left = 3.0
+offset_top = 3.0
+offset_right = 225.0
+offset_bottom = 25.0
+texture = ExtResource("9_hdr_green")
+patch_margin_left = 4
+patch_margin_top = 4
+patch_margin_right = 4
+patch_margin_bottom = 4
+
+[node name="HeaderTitle" type="Label" parent="LevelClearedPopup"]
+layout_mode = 0
+offset_left = 3.0
+offset_top = 3.0
+offset_right = 225.0
+offset_bottom = 25.0
+theme_override_colors/font_color = Color(0.956863, 0.933333, 0.862745, 1)
+theme_override_fonts/font = ExtResource("10_font2x")
+theme_override_font_sizes/font_size = 16
+text = "LEVEL CLEARED"
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+
+[node name="StarsContainer" type="Control" parent="LevelClearedPopup"]
+layout_mode = 0
+offset_top = 32.0
+offset_right = 228.0
+offset_bottom = 64.0
+mouse_filter = 2
+
+[node name="Star1" type="TextureRect" parent="LevelClearedPopup/StarsContainer"]
+texture_filter = 1
+layout_mode = 0
+offset_left = 74.0
+offset_right = 98.0
+offset_bottom = 24.0
+mouse_filter = 2
+texture = ExtResource("21_star_full")
+
+[node name="Star2" type="TextureRect" parent="LevelClearedPopup/StarsContainer"]
+texture_filter = 1
+layout_mode = 0
+offset_left = 102.0
+offset_right = 126.0
+offset_bottom = 24.0
+mouse_filter = 2
+texture = ExtResource("21_star_full")
+
+[node name="Star3" type="TextureRect" parent="LevelClearedPopup/StarsContainer"]
+texture_filter = 1
+layout_mode = 0
+offset_left = 130.0
+offset_right = 154.0
+offset_bottom = 24.0
+mouse_filter = 2
+texture = ExtResource("21_star_full")
+
+[node name="InfoLabel" type="Label" parent="LevelClearedPopup"]
+layout_mode = 0
+offset_top = 68.0
+offset_right = 228.0
+offset_bottom = 82.0
+theme_override_colors/font_color = Color(0.94902, 0.827451, 0.419608, 1)
+theme_override_fonts/font = ExtResource("11_font1x")
+theme_override_font_sizes/font_size = 8
+text = "TIME 00:00   DEATHS 0"
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+
+[node name="AbilityLabel" type="Label" parent="LevelClearedPopup"]
+layout_mode = 0
+offset_top = 86.0
+offset_right = 228.0
+offset_bottom = 100.0
+theme_override_colors/font_color = Color(0.372549, 0.901961, 0.878431, 1)
+theme_override_fonts/font = ExtResource("11_font1x")
+theme_override_font_sizes/font_size = 8
+text = "NEW ABILITY: EARTH CYCLE"
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+
+[node name="Divider" type="ColorRect" parent="LevelClearedPopup"]
+layout_mode = 0
+offset_left = 14.0
+offset_top = 106.0
+offset_right = 214.0
+offset_bottom = 107.0
+mouse_filter = 2
+color = Color(0.164706, 0.101961, 0.062745, 1)
+
+[node name="BtnRetry" type="Button" parent="LevelClearedPopup"]
+layout_mode = 0
+offset_left = 19.0
+offset_top = 116.0
+offset_right = 209.0
+offset_bottom = 144.0
+focus_mode = 0
+theme_override_styles/normal = SubResource("StyleBox_pri_n")
+theme_override_styles/pressed = SubResource("StyleBox_pri_p")
+theme_override_styles/hover = SubResource("StyleBox_pri_h")
+theme_override_styles/disabled = SubResource("StyleBox_pri_d")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_focus")
+
+[node name="HBox" type="HBoxContainer" parent="LevelClearedPopup/BtnRetry"]
+layout_mode = 0
+offset_left = 2.0
+offset_right = 188.0
+offset_bottom = 26.0
+mouse_filter = 2
+theme_override_constants/separation = 4
+alignment = 1
+
+[node name="Icon" type="TextureRect" parent="LevelClearedPopup/BtnRetry/HBox"]
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("17_ic_retry")
+stretch_mode = 3
+
+[node name="Label" type="Label" parent="LevelClearedPopup/BtnRetry/HBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.956863, 0.933333, 0.862745, 1)
+theme_override_fonts/font = ExtResource("10_font2x")
+theme_override_font_sizes/font_size = 16
+text = "RETRY"
+vertical_alignment = 1
+
+[node name="BtnBack" type="Button" parent="LevelClearedPopup"]
+layout_mode = 0
+offset_left = 19.0
+offset_top = 152.0
+offset_right = 110.0
+offset_bottom = 180.0
+focus_mode = 0
+theme_override_styles/normal = SubResource("StyleBox_neu_n")
+theme_override_styles/pressed = SubResource("StyleBox_neu_p")
+theme_override_styles/hover = SubResource("StyleBox_neu_h")
+theme_override_styles/disabled = SubResource("StyleBox_neu_d")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_focus")
+
+[node name="HBox" type="HBoxContainer" parent="LevelClearedPopup/BtnBack"]
+layout_mode = 0
+offset_left = 2.0
+offset_right = 89.0
+offset_bottom = 26.0
+mouse_filter = 2
+theme_override_constants/separation = 4
+alignment = 1
+
+[node name="Icon" type="TextureRect" parent="LevelClearedPopup/BtnBack/HBox"]
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("34_ic_back")
+stretch_mode = 3
+
+[node name="Label" type="Label" parent="LevelClearedPopup/BtnBack/HBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.956863, 0.933333, 0.862745, 1)
+theme_override_fonts/font = ExtResource("10_font2x")
+theme_override_font_sizes/font_size = 16
+text = "BACK"
+vertical_alignment = 1
+
+[node name="BtnExit" type="Button" parent="LevelClearedPopup"]
+layout_mode = 0
+offset_left = 118.0
+offset_top = 152.0
+offset_right = 209.0
+offset_bottom = 180.0
+focus_mode = 0
+theme_override_styles/normal = SubResource("StyleBox_dng_n")
+theme_override_styles/pressed = SubResource("StyleBox_dng_p")
+theme_override_styles/hover = SubResource("StyleBox_dng_h")
+theme_override_styles/disabled = SubResource("StyleBox_dng_d")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_focus")
+
+[node name="HBox" type="HBoxContainer" parent="LevelClearedPopup/BtnExit"]
+layout_mode = 0
+offset_left = 2.0
+offset_right = 89.0
+offset_bottom = 26.0
+mouse_filter = 2
+theme_override_constants/separation = 4
+alignment = 1
+
+[node name="Icon" type="TextureRect" parent="LevelClearedPopup/BtnExit/HBox"]
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("15_ic_exit")
+stretch_mode = 3
+
+[node name="Label" type="Label" parent="LevelClearedPopup/BtnExit/HBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.956863, 0.933333, 0.862745, 1)
+theme_override_fonts/font = ExtResource("10_font2x")
+theme_override_font_sizes/font_size = 16
+text = "EXIT"
+vertical_alignment = 1

@@ -97,6 +97,7 @@ var _touch_btn: TextureRect
 var _touch_finger := -1   # -1 = tidak ada jari, -2 = mouse
 var _scroll_glow: AnimatedSprite2D
 var _absorb_burst: AnimatedSprite2D
+var _rock: Node2D
 
 
 func _ready() -> void:
@@ -175,6 +176,7 @@ func _physics_process(_delta: float) -> void:
 
 
 func _run_sequence(body: Node2D) -> void:
+	_rock = body
 	_reached = true
 
 	# 1. Rock berhenti dan bergeser ke tengah
@@ -409,6 +411,8 @@ func _grant_earth_cycle() -> void:
 	if always_show_memory or not GameFlow.has_power("earth_cycle"):
 		GameFlow.new_power = "earth_cycle"
 	GameFlow.set_power("earth_cycle", true)
+	if _rock and _rock.has_method("refresh_power_mark"):
+		_rock.refresh_power_mark()
 
 
 # Dialog ingatan scroll. Halaman dipisah dengan satu baris kosong di Memory Text.
@@ -421,7 +425,7 @@ func _show_memory() -> void:
 	var pages: Array[String] = []
 	for p in text.split("\n\n", false):
 		pages.append(p.strip_edges())
-	var box := DialogBox.new()
+	var box := DialogBox.create()
 	box.name = "MemoryDialogBox"
 	add_child(box)
 	if memory_portrait != "":

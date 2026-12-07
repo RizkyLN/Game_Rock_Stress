@@ -4,9 +4,13 @@ extends CharacterBody2D
 signal respawned
 ## Dipancarkan saat Rock mati. Dipakai ui_layer.gd untuk menghitung jumlah mati.
 signal died
+## Dipancarkan saat Rock mulai dan selesai Evade (Earth Cycle). Dipakai proyektil nanti.
+signal evade_started
+signal evade_ended
 
 # Lembar animasi batu (96 x 88 per frame, kecuali zzz 40 x 48)
 const MC_DIR := "res://Rock/asset/player/mc_anim/"
+const GameFlow := preload("res://Rock/scenes/game_flow.gd")
 const DUST_SHEET_PATH  := "res://Rock/asset/player/mc_dust_particle_sheet.png"
 const WALK_SFX_PATH    := "res://Rock/asset/audio/sfx/player/rock_walk.ogg"
 const RESPAWN_SFX_PATH := "res://Rock/asset/audio/sfx/player/rock_respawn.ogg"
@@ -34,6 +38,15 @@ const ZZZ_OFFSET := Vector2(54, 0)
 @export var art_base_position: Vector2 = Vector2(-1, 10)
 ## Lama diam sebelum batu tertidur (detik)
 @export var sleep_delay: float = 5.0
+
+@export_group("Evade (Earth Cycle)")
+@export var evade_speed: float = 220.0
+@export var evade_time: float = 0.3
+@export var evade_cooldown: float = 0.8
+## Evade tanpa menekan arah: true = mundur (berlawanan arah gerak terakhir), false = maju
+@export var evade_backward_when_idle: bool = true
+## Debug: boleh Evade walau scroll belum dibaca
+@export var evade_without_power: bool = false
 
 @export_group("Audio")
 @export_range(-40.0, 12.0, 0.5, "suffix:dB") var walk_volume_db: float = 0.0
@@ -73,6 +86,9 @@ var sprite_scale: Vector2
 
 # Animasi batu
 var sprite: AnimatedSprite2D
+var _power_on := false
+var _power_ring: AnimatedSprite2D
+var _power_orbit: AnimatedSprite2D
 var _zzz: AnimatedSprite2D
 var _idle_time := 0.0          # lama batu diam tanpa input
 var _sleeping := false
@@ -83,12 +99,23 @@ var _dead_sfx: AudioStreamPlayer
 var _dust_particles: CPUParticles2D
 var _dirt_particles: CPUParticles2D
 var _is_moving := false
+var _evade_timer := 0.0
+var _evade_cd := 0.0
+var _evade_dir := Vector2.DOWN
+var _last_dir := Vector2.DOWN
+var _evade_dust: AnimatedSprite2D
 
 
 func _ready():
 	_build_particles()
 	_build_animation()
 	_build_audio()
+	_setup_power_mark()
+	add_to_group("player")
+	_evade_dust = get_node_or_null("EvadeDust") as AnimatedSprite2D
+	if _evade_dust:
+		_evade_dust.visible = false
+		_evade_dust.animation_finished.connect(func() -> void: _evade_dust.visible = false)
 	# Ambil posisi start_point sebagai titik awal
 	var start = get_tree().current_scene.find_child("start_point", true, false)
 	if start:
@@ -110,9 +137,12 @@ func _physics_process(delta):
 
 	if grace > 0.0:
 		grace -= delta
+	if _evade_cd > 0.0:
+		_evade_cd -= delta
 
 	# Saat mati: meluncur mengikuti lontaran, melambat, tanpa input
 	if is_dead:
+		_evade_timer = 0.0
 		stop_walk_sfx()
 		_set_walk_particles(false)
 		velocity = knock_velocity
@@ -138,6 +168,10 @@ func _physics_process(delta):
 				set_level(level)
 		return
 
+	if _evade_timer > 0.0:
+		_run_evade(delta)
+		return
+		
 	var direction = Input.get_vector(
 		"move_left",
 		"move_right",
@@ -147,7 +181,11 @@ func _physics_process(delta):
 
 	if joystick and joystick.direction.length() > 0.15:
 		direction = joystick.direction
-
+	if direction.length() > 0.15:
+		_last_dir = direction.normalized()
+	if Input.is_action_just_pressed("evade") and _can_evade():
+		_start_evade(direction)
+		return
 	velocity = direction.normalized() * speed
 
 	# Di tangga, gerak ke samping ikut menggeser Rock naik atau turun
@@ -384,6 +422,7 @@ func _make_frames() -> SpriteFrames:
 	_add_animation(frames, "sleep_loop", "mc_sleep_loop_sheet.png", 6, 4.0, true, FRAME_SIZE)
 	_add_animation(frames, "wake", "mc_wake_sheet.png", 4, 10.0, false, FRAME_SIZE)
 	_add_animation(frames, "respawn", "mc_respawn_sheet.png", 12, 12.0, false, FRAME_SIZE)
+	_add_animation(frames, "evade", "rock_evade_sheet.png", 5, 16.0, false, FRAME_SIZE)
 	return frames
 
 
@@ -548,3 +587,81 @@ func stop_walk_sfx() -> void:
 func _on_walk_sfx_finished() -> void:
 	if _is_moving and not is_dead and _walk_sfx and _walk_sfx.is_inside_tree() and _walk_sfx.stream:
 		_walk_sfx.play()
+
+func _setup_power_mark() -> void:
+	_power_ring = get_node_or_null("EarthCycleRing") as AnimatedSprite2D
+	_power_orbit = get_node_or_null("EarthCycleOrbit") as AnimatedSprite2D
+	for n in [_power_ring, _power_orbit]:
+		if n:
+			n.visible = false
+			n.play(&"loop")
+	refresh_power_mark()
+
+
+# Dipanggil saat level dimulai dan saat Rock baru mendapat kekuatan (dari goal.gd)
+func refresh_power_mark() -> void:
+	_power_on = GameFlow.has_power("earth_cycle")
+
+
+# Tanda kekuatan mengikuti Rock; tersembunyi saat Rock mati atau sedang respawn
+func _process(_delta: float) -> void:
+	var show_mark := _power_on and not is_dead
+	if _power_ring:
+		_power_ring.visible = show_mark
+	if _power_orbit:
+		_power_orbit.visible = show_mark
+
+func _can_evade() -> bool:
+	if not (_power_on or evade_without_power):
+		return false
+	return not is_dead and not _is_dragged and _push_timer <= 0.0 \
+		and _evade_cd <= 0.0 and _evade_timer <= 0.0
+
+
+func is_evading() -> bool:
+	return _evade_timer > 0.0
+
+
+func _start_evade(direction: Vector2) -> void:
+	var idle_dir := -_last_dir if evade_backward_when_idle else _last_dir
+	_evade_dir = direction.normalized() if direction.length() > 0.15 else idle_dir
+	_evade_timer = evade_time
+	_evade_cd = evade_cooldown
+	grace = maxf(grace, evade_time + 0.05)     # kebal selama Evade
+	_idle_time = 0.0
+	_sleeping = false                          # kalau sedang tidur, langsung bangun
+	_sleep_id += 1
+	_zzz.visible = false
+	_zzz.stop()
+	stop_walk_sfx()
+	_set_walk_particles(false)
+	sprite.play("evade")
+	# (nanti) tempat memasang SFX Evade
+	if _evade_dust:
+		_evade_dust.rotation = _evade_dir.angle()
+		_evade_dust.frame = 0
+		_evade_dust.visible = true
+		_evade_dust.play(&"dust")
+	evade_started.emit()
+
+
+func _run_evade(delta: float) -> void:
+	_evade_timer -= delta
+	_set_walk_particles(false)
+	velocity = _evade_dir * evade_speed
+	if on_stairs:
+		velocity.y += velocity.x * stair_slope
+	move_and_slide()
+	if _evade_timer <= 0.0:
+		sprite.play("idle")
+		evade_ended.emit()
+
+# 0.0 = siap dipakai, 1.0 = baru saja dipakai (untuk tampilan tombol)
+func evade_cooldown_ratio() -> float:
+	if _evade_cd <= 0.0 or evade_cooldown <= 0.0:
+		return 0.0
+	return clampf(_evade_cd / evade_cooldown, 0.0, 1.0)
+
+
+func has_evade() -> bool:
+	return _power_on or evade_without_power
