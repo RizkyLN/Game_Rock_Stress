@@ -8,8 +8,10 @@
 [ext_resource type="Script" uid="uid://gk81fptlfl4i" path="res://Rock/asset/ui/evade_button.gd" id="7_272bh"]
 [ext_resource type="Script" uid="uid://cnqwwm583ve5" path="res://bgm_player.gd" id="7_bgm"]
 [ext_resource type="Texture2D" path="res://Rock/asset/fx/earth_cycle/evade_button_01.png" id="8_evade_btn"]
+[ext_resource type="Script" path="res://main.gd" id="9_main"]
 
 [node name="Main" type="Node2D" unique_id=619155587]
+script = ExtResource("9_main")
 metadata/_edit_lock_ = true
 
 [node name="BGM" type="Node" parent="." unique_id=1263733156]

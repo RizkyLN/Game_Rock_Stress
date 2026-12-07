@@ -1135,12 +1135,60 @@ position = Vector2(352, 561)
 position = Vector2(96, 128)
 
 [node name="prop" parent="world/objects" unique_id=1763488610 instance=ExtResource("19_jauru")]
-position = Vector2(160, 208)
+position = Vector2(180, 154)
 preset = "pilar_tinggi"
 region = Rect2(352, 174, 44, 77)
 sprite_shift = Vector2(6, 0)
-foot_size = Vector2(32, 26)
-foot_center = Vector2(0, -13.5)
+foot_size = Vector2(250, 26)
+foot_center = Vector2(-90, -13.5)
+
+[node name="prop15" parent="world/objects" unique_id=1021895453 instance=ExtResource("19_jauru")]
+position = Vector2(-101, 42)
+preset = "lentera_batu"
+region = Rect2(453, 118, 32, 38)
+sprite_shift = Vector2(5, 1)
+foot_size = Vector2(20, 20)
+foot_center = Vector2(0, -5)
+
+[node name="prop15" parent="world/objects/prop15" unique_id=1074908329 instance=ExtResource("19_jauru")]
+position = Vector2(1, 38)
+preset = "lentera_batu"
+region = Rect2(453, 118, 32, 38)
+sprite_shift = Vector2(5, 1)
+foot_size = Vector2(40, 20)
+foot_center = Vector2(0, -5)
+
+[node name="prop15" parent="world/objects/prop15/prop15" unique_id=1203176616 instance=ExtResource("19_jauru")]
+position = Vector2(-1, -76)
+preset = "lentera_batu"
+region = Rect2(453, 118, 32, 38)
+sprite_shift = Vector2(5, 1)
+foot_size = Vector2(20, 20)
+foot_center = Vector2(0, -5)
+
+[node name="prop16" parent="world/objects" unique_id=368920043 instance=ExtResource("19_jauru")]
+position = Vector2(-68, 100)
+preset = "lentera_batu"
+region = Rect2(453, 118, 32, 38)
+sprite_shift = Vector2(5, 1)
+foot_size = Vector2(20, 20)
+foot_center = Vector2(0, -5)
+
+[node name="prop15" parent="world/objects/prop16" unique_id=1600771895 instance=ExtResource("19_jauru")]
+position = Vector2(1, 38)
+preset = "lentera_batu"
+region = Rect2(453, 118, 32, 38)
+sprite_shift = Vector2(5, 1)
+foot_size = Vector2(20, 20)
+foot_center = Vector2(0, -5)
+
+[node name="prop15" parent="world/objects/prop16/prop15" unique_id=1728086047 instance=ExtResource("19_jauru")]
+position = Vector2(-1, -76)
+preset = "lentera_batu"
+region = Rect2(453, 118, 32, 38)
+sprite_shift = Vector2(5, 1)
+foot_size = Vector2(20, 20)
+foot_center = Vector2(0, -5)
 
 [node name="prop2" parent="world/objects" unique_id=891035539 instance=ExtResource("19_jauru")]
 position = Vector2(-163, -33)

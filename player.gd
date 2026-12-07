@@ -45,8 +45,13 @@ const ZZZ_OFFSET := Vector2(54, 0)
 @export var evade_cooldown: float = 0.8
 ## Evade tanpa menekan arah: true = mundur (berlawanan arah gerak terakhir), false = maju
 @export var evade_backward_when_idle: bool = true
+@export var catch_time: float = 0.35
+@export var throw_time: float = 0.43
+## Detik sejak animasi lempar dimulai sampai proyektil dilepas
+@export var throw_release: float = 0.2
 ## Debug: boleh Evade walau scroll belum dibaca
 @export var evade_without_power: bool = false
+
 
 @export_group("Audio")
 @export_range(-40.0, 12.0, 0.5, "suffix:dB") var walk_volume_db: float = 0.0
@@ -104,6 +109,11 @@ var _evade_cd := 0.0
 var _evade_dir := Vector2.DOWN
 var _last_dir := Vector2.DOWN
 var _evade_dust: AnimatedSprite2D
+enum CounterState { NONE, CATCH, THROW }
+var _counter_state := CounterState.NONE
+var _counter_timer := 0.0
+var _counter_proj: Node
+var _counter_released := false
 
 
 func _ready():
@@ -143,6 +153,8 @@ func _physics_process(delta):
 	# Saat mati: meluncur mengikuti lontaran, melambat, tanpa input
 	if is_dead:
 		_evade_timer = 0.0
+		_counter_state = CounterState.NONE
+		_counter_proj = null
 		stop_walk_sfx()
 		_set_walk_particles(false)
 		velocity = knock_velocity
@@ -168,6 +180,10 @@ func _physics_process(delta):
 				set_level(level)
 		return
 
+	if _counter_state != CounterState.NONE:
+		_run_counter(delta)
+		return
+		
 	if _evade_timer > 0.0:
 		_run_evade(delta)
 		return
@@ -423,6 +439,8 @@ func _make_frames() -> SpriteFrames:
 	_add_animation(frames, "wake", "mc_wake_sheet.png", 4, 10.0, false, FRAME_SIZE)
 	_add_animation(frames, "respawn", "mc_respawn_sheet.png", 12, 12.0, false, FRAME_SIZE)
 	_add_animation(frames, "evade", "rock_evade_sheet.png", 5, 16.0, false, FRAME_SIZE)
+	_add_animation(frames, "catch", "rock_catch_sheet.png", 4, 12.0, false, FRAME_SIZE)
+	_add_animation(frames, "throw", "rock_throw_sheet.png", 6, 14.0, false, FRAME_SIZE)
 	return frames
 
 
@@ -662,6 +680,45 @@ func evade_cooldown_ratio() -> float:
 		return 0.0
 	return clampf(_evade_cd / evade_cooldown, 0.0, 1.0)
 
-
 func has_evade() -> bool:
 	return _power_on or evade_without_power
+
+func is_countering() -> bool:
+	return _counter_state != CounterState.NONE
+
+
+# Dipanggil proyektil saat berhasil ditangkap. Mengembalikan false kalau Rock tidak bisa menangkap.
+func start_counter(proj: Node) -> bool:
+	if is_dead or _counter_state != CounterState.NONE:
+		return false
+	_counter_proj = proj
+	_counter_state = CounterState.CATCH
+	_counter_timer = catch_time
+	_evade_timer = 0.0                         # Evade berhenti, berganti pose Catch
+	velocity = Vector2.ZERO
+	grace = maxf(grace, catch_time + throw_time + 0.1)     # kebal selama counter
+	_set_walk_particles(false)
+	stop_walk_sfx()
+	sprite.play("catch")
+	return true
+
+
+func _run_counter(delta: float) -> void:
+	velocity = Vector2.ZERO
+	move_and_slide()
+	_counter_timer -= delta
+	if _counter_state == CounterState.CATCH:
+		if _counter_timer <= 0.0:
+			_counter_state = CounterState.THROW
+			_counter_timer = throw_time
+			_counter_released = false
+			sprite.play("throw")
+	else:
+		if not _counter_released and _counter_timer <= throw_time - throw_release:
+			_counter_released = true
+			if is_instance_valid(_counter_proj) and _counter_proj.has_method("throw_back"):
+				_counter_proj.throw_back()
+		if _counter_timer <= 0.0:
+			_counter_state = CounterState.NONE
+			_counter_proj = null
+			sprite.play("idle")

@@ -23,3 +23,14 @@ func _physics_process(delta: float) -> void:
 	p.shooter = self
 	get_parent().add_child(p)
 	p.global_position = global_position
+
+var _hits := 0
+
+
+# Dipanggil proyektil yang dilempar balik. Boss nanti memakai nama fungsi yang sama.
+func on_counter_hit() -> void:
+	_hits += 1
+	print("Pengirim kena counter: ", _hits, "x")
+	var r: ColorRect = $ColorRect
+	r.color = Color.WHITE
+	create_tween().tween_property(r, "color", Color(1, 0, 0), 0.25)

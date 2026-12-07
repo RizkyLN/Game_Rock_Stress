@@ -1,23 +1,24 @@
 extends Area2D
 ## Proyektil boss. Terbang lurus. Kena Rock = Rock mati. Kena dinding = hilang.
-## Rock yang sedang Evade di dekatnya MENANGKAP proyektil (jadi cyan, tertahan di Rock).
-## Tahap 9C: setelah tertahan, dilempar balik ke pengirim.
+## Rock yang sedang Evade di dekatnya MENANGKAP proyektil (cyan, tertahan di atas Rock),
+## lalu Rock melemparnya balik ke pengirim (shooter).
 
 ## Kecepatan terbang (piksel/detik)
 @export var speed := 120.0
 ## Jarak terbang maksimum sebelum hilang (piksel)
 @export var max_distance := 900.0
-## Lama proyektil tertahan di dekat Rock sebelum dilempar (detik)
-@export var hold_time := 0.35
+## Kecepatan saat dilempar balik ke pengirim
+@export var return_speed := 260.0
+## Jarak ke titik kena pengirim yang dianggap mengenai (piksel)
+@export var hit_radius := 20.0
 
-enum State { FLYING, HELD, DONE }
+enum State { FLYING, HELD, RETURNING, DONE }
 
 var direction := Vector2.RIGHT      # diisi oleh penembak sebelum add_child
-var shooter: Node2D                 # pengirim (boss); dipakai untuk lempar balik nanti
+var shooter: Node2D                 # pengirim (boss)
 var _state := State.FLYING
 var _dist := 0.0
 var _holder: Node2D
-var _hold_left := 0.0
 
 @onready var sprite: AnimatedSprite2D = $Sprite
 @onready var hit_fx: AnimatedSprite2D = $HitFx
@@ -35,7 +36,9 @@ func _physics_process(delta: float) -> void:
 		State.FLYING:
 			_fly(delta)
 		State.HELD:
-			_hold(delta)
+			_hold()
+		State.RETURNING:
+			_return_fly(delta)
 
 
 func _fly(delta: float) -> void:
@@ -53,22 +56,53 @@ func _fly(delta: float) -> void:
 
 
 func _catch(rock: Node2D) -> void:
+	if not rock.has_method("start_counter") or not rock.start_counter(self):
+		return
 	_state = State.HELD
 	_holder = rock
-	_hold_left = hold_time
-	set_deferred("monitoring", false)            # tidak lagi melukai
+	set_deferred("monitoring", false)           # tidak lagi melukai
 	catch_zone.set_deferred("monitoring", false)
 	sprite.play(&"cyan")
 
 
-func _hold(delta: float) -> void:
+func _hold() -> void:
 	if not is_instance_valid(_holder) or ("is_dead" in _holder and _holder.is_dead):
 		_pop()
 		return
-	global_position = _holder.global_position + Vector2(0, -14)   # melayang di atas Rock
-	_hold_left -= delta
-	if _hold_left <= 0.0:
-		_pop()      # SEMENTARA (9B): pecah. Di 9C diganti dengan lempar balik.
+	global_position = _holder.global_position + Vector2(0, -14)     # melayang di atas Rock
+
+
+# Dipanggil Rock saat animasi lempar mencapai titik lepas
+func throw_back() -> void:
+	if _state != State.HELD:
+		return
+	_state = State.RETURNING
+	_dist = 0.0
+	set_deferred("monitoring", true)             # supaya pecah saat kena dinding
+	if not is_instance_valid(shooter):
+		direction = -direction
+
+
+func _return_fly(delta: float) -> void:
+	if is_instance_valid(shooter):
+		var aim: Vector2 = shooter.global_position
+		if shooter.has_method("get_hit_point"):
+			aim = shooter.get_hit_point()
+		if global_position.distance_to(aim) <= hit_radius:
+			_hit_shooter()
+			return
+		direction = (aim - global_position).normalized()       # selalu menuju pengirim
+	var step := direction * return_speed * delta
+	global_position += step
+	_dist += step.length()
+	if _dist >= max_distance:
+		queue_free()
+
+
+func _hit_shooter() -> void:
+	if is_instance_valid(shooter) and shooter.has_method("on_counter_hit"):
+		shooter.on_counter_hit()
+	_pop()
 
 
 func _pop() -> void:
@@ -83,6 +117,13 @@ func _pop() -> void:
 
 
 func _on_body_entered(body: Node) -> void:
+	if is_instance_valid(shooter) and (body == shooter or shooter.is_ancestor_of(body)):
+		return
+	if _state == State.RETURNING:
+		if body.has_method("can_be_hit"):
+			return                                # Rock sendiri: abaikan
+		_pop()                                    # dinding/pohon
+		return
 	if _state != State.FLYING:
 		return
 	# Rock yang sedang mati atau kebal sesaat: proyektil lewat saja
