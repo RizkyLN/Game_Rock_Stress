@@ -23,6 +23,10 @@ Game 2D top-down pixel art berbasis **Godot Engine 4.7** (*GL Compatibility*). P
   - Sistem dialog pixel art (`DialogBox`) tema **Guide** (tutorial awal Level 1) dan **Goddess** (patung Goddess dengan efek aura).
 - **Dukungan PC & Android**
   - Kontrol keyboard penuh untuk PC serta **Virtual Joystick** dan tombol sentuh di layar untuk Android/mobile.
+- **Level 2 & Pertarungan Bos** *(dalam pengembangan)*
+  - Level kedua (`Level_2.tscn`) dan pertarungan bos sedang disiapkan.
+  - Proyektil bos sudah masuk tahap pengujian, dan pemain kini punya tombol **Evade** (`Shift`) untuk menghindar.
+  - Layar Level Select kini punya tombol kembali (back button).
 
 ---
 
@@ -32,6 +36,7 @@ Game 2D top-down pixel art berbasis **Godot Engine 4.7** (*GL Compatibility*). P
 |---|---|---|
 | Bergerak | `W` `A` `S` `D` | Virtual Joystick (kiri bawah) |
 | Interaksi / Lanjut Dialog | `E` / `Space` / `Enter` | Tap ikon interaksi / kotak dialog |
+| Evade / Menghindar | `Shift` | – |
 | Pause / Settings | `Esc` | Tombol Gear (pojok kanan atas) |
 | God Mode *(Debug)* | `F1` | – |
 
@@ -46,7 +51,7 @@ Game 2D top-down pixel art berbasis **Godot Engine 4.7** (*GL Compatibility*). P
 ├── mobile_joystick.gd       # Kontrol joystick sentuh
 ├── bgm_player.gd            # Pemutar musik latar
 └── Rock/
-    ├── scenes/              # Level_1.tscn, main_menu.tscn, level_select.tscn, loading_screen.tscn, game_flow.gd, tutorial_controller.gd
+    ├── scenes/              # Level_1.tscn, Level_2.tscn, main_menu.tscn, level_select.tscn, loading_screen.tscn, game_flow.gd, tutorial_controller.gd
     └── asset/
         ├── traps/           # akar_menyebar, akar_penyerang, mailbox_turret, pohon_muncul, sapu, sapu_pendorong
         ├── object/          # checkpoint, goal, goddess_statue, props, stairs, trees
