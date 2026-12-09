@@ -36,7 +36,7 @@ Game 2D top-down pixel art berbasis **Godot Engine 4.7** (*GL Compatibility*). P
 |---|---|---|
 | Bergerak | `W` `A` `S` `D` | Virtual Joystick (kiri bawah) |
 | Interaksi / Lanjut Dialog | `E` / `Space` / `Enter` | Tap ikon interaksi / kotak dialog |
-| Evade / Menghindar | `Shift` | – |
+| Evade / Menghindar | `Shift` | Tombol Evade di layar |
 | Pause / Settings | `Esc` | Tombol Gear (pojok kanan atas) |
 | God Mode *(Debug)* | `F1` | – |
 
