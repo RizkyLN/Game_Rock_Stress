@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://dugngd6ixy05m"
+path="res://.godot/imported/10 - Lost Shrine.ogg-523897d5e61bfef7017ee58692dabecb.oggvorbisstr"
+
+[deps]
+
+source_file="res://Rock/asset/audio/bgm/10 - Lost Shrine.ogg"
+dest_files=["res://.godot/imported/10 - Lost Shrine.ogg-523897d5e61bfef7017ee58692dabecb.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

@@ -1,0 +1,118 @@
+[gd_scene format=3 uid="uid://djaacqkh0yut1"]
+
+[ext_resource type="Script" uid="uid://c8fpcro0w3njp" path="res://Rock/asset/ui/boss_intro/boss_intro_banner.gd" id="1_cac4h"]
+[ext_resource type="Texture2D" uid="uid://b8rfte5how8ai" path="res://Rock/asset/ui/boss_intro/boss_intro_banner_bg.png" id="1_fny10"]
+[ext_resource type="Texture2D" uid="uid://d5uh75splcor" path="res://Rock/asset/ui/boss_intro/boss_warning_stripe.png" id="2_cac4h"]
+[ext_resource type="SpriteFrames" uid="uid://dmb2fjjm78ukq" path="res://Rock/asset/ui/boss_intro/boss_devil_frames.tres" id="3_fny10"]
+[ext_resource type="Texture2D" uid="uid://pa0na6tskxsi" path="res://Rock/asset/ui/boss_intro/boss_intro_title.png" id="4_epyin"]
+[ext_resource type="AudioStream" uid="uid://jbmuuvdblus6" path="res://Rock/asset/audio/sfx/boss/warning_banner.ogg" id="6_sehkh"]
+
+[node name="BossIntroBanner" type="CanvasLayer" unique_id=1935604822]
+layer = 15
+script = ExtResource("1_cac4h")
+stripe_scroll_speed = 200.0
+hold_duration = 1.5
+
+[node name="Root" type="Control" parent="." unique_id=1015176423]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Dim" type="ColorRect" parent="Root" unique_id=919868791]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.0627451, 0.019607844, 0.03137255, 0.4509804)
+
+[node name="Band" type="Control" parent="Root" unique_id=889488324]
+clip_contents = true
+layout_mode = 1
+anchors_preset = 14
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_top = -184.0
+offset_bottom = 184.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(640, 184)
+
+[node name="BannerBg" type="TextureRect" parent="Root/Band" unique_id=727549731]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+offset_top = 40.0
+offset_bottom = 328.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("1_fny10")
+expand_mode = 1
+
+[node name="TopStripe" type="TextureRect" parent="Root/Band" unique_id=51315079]
+layout_mode = 0
+offset_left = -128.0
+offset_top = 6.0
+offset_right = 512.0
+offset_bottom = 16.0
+scale = Vector2(4, 4)
+mouse_filter = 2
+texture = ExtResource("2_cac4h")
+expand_mode = 1
+stretch_mode = 1
+
+[node name="BottomStripe" type="TextureRect" parent="Root/Band" unique_id=1920812964]
+layout_mode = 0
+offset_left = -128.0
+offset_top = 322.0
+offset_right = 512.0
+offset_bottom = 332.0
+scale = Vector2(4, 4)
+mouse_filter = 2
+texture = ExtResource("2_cac4h")
+expand_mode = 1
+stretch_mode = 1
+
+[node name="CenterStage" type="Control" parent="Root/Band" unique_id=35060833]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -640.0
+offset_top = -184.0
+offset_right = 640.0
+offset_bottom = 184.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="DevilIcon" type="AnimatedSprite2D" parent="Root/Band/CenterStage" unique_id=396819677]
+position = Vector2(216, 184)
+scale = Vector2(4, 4)
+sprite_frames = ExtResource("3_fny10")
+animation = &"pulse"
+
+[node name="TitleArt" type="TextureRect" parent="Root/Band/CenterStage" unique_id=1480013666]
+layout_mode = 0
+offset_left = 336.0
+offset_top = 112.0
+offset_right = 1232.0
+offset_bottom = 256.0
+mouse_filter = 2
+texture = ExtResource("4_epyin")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="SfxPlayer" type="AudioStreamPlayer" parent="." unique_id=879969123]
+stream = ExtResource("6_sehkh")
+bus = &"SFX"

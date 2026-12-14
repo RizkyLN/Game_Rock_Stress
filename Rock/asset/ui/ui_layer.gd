@@ -265,6 +265,23 @@ func _connect_goals() -> void:
 	for goal in get_tree().get_nodes_in_group("goal"):
 		if goal.has_signal("reached") and not goal.reached.is_connected(show_level_cleared):
 			goal.reached.connect(show_level_cleared)
+	for boss in get_tree().get_nodes_in_group("boss"):
+		if boss.has_signal("defeated") and not boss.defeated.is_connected(_on_boss_defeated):
+			boss.defeated.connect(_on_boss_defeated)
+
+
+func _on_boss_defeated() -> void:
+	if _level_done:
+		return
+	var player := get_tree().current_scene.find_child("player", true, false)
+	if player:
+		if player.has_method("stop_walk_sfx"):
+			player.stop_walk_sfx()
+		player.set_physics_process(false)
+		player.set("velocity", Vector2.ZERO)
+		player.set("grace", 99999.0)
+	await get_tree().create_timer(0.45).timeout
+	show_level_cleared()
 
 
 func _connect_player() -> void:

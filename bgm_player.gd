@@ -2,7 +2,7 @@ extends Node
 ## Memutar BGM secara looping di Main.
 ## Bisa di-fade out dari luar dengan memanggil fade_out(duration).
 
-const BGM_PATH := "res://Rock/asset/audio/bgm/880094__tommasomotteran__underground-parking-lot-ambience-late-night-garage-atmosphere.ogg"
+const BGM_PATH := "res://Rock/asset/audio/bgm/04 - Silent Forest.ogg"
 
 @export var bgm_path: String = BGM_PATH
 @export var bgm_volume_db: float = 0.0
@@ -62,3 +62,40 @@ func fade_in(duration: float = 0.5) -> void:
 	_fade_tween = create_tween()
 	_fade_tween.tween_property(_bgm_player, "volume_db", bgm_volume_db, duration) \
 		.set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+
+## Ganti lagu BGM dengan transisi fade halus (dipakai saat Boss mulai bertarung)
+func change_bgm(new_path: String, fade_time: float = 0.5) -> void:
+	if _bgm_player == null or not ResourceLoader.exists(new_path):
+		push_warning("BGMPlayer: file BGM tidak ditemukan: %s" % new_path)
+		return
+	var new_stream := load(new_path) as AudioStream
+	if new_stream == null:
+		return
+	if _fade_tween and _fade_tween.is_valid():
+		_fade_tween.kill()
+
+	bgm_path = new_path
+	if _bgm_player.playing and fade_time > 0.0:
+		_fade_tween = create_tween()
+		_fade_tween.tween_property(_bgm_player, "volume_db", -45.0, fade_time * 0.5) \
+			.set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+		_fade_tween.tween_callback(func() -> void:
+			_bgm_player.stop()
+			_bgm_player.stream = new_stream
+			_bgm_player.volume_db = -45.0
+			_bgm_player.play()
+		)
+		_fade_tween.tween_property(_bgm_player, "volume_db", bgm_volume_db, fade_time * 0.5) \
+			.set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	else:
+		_bgm_player.stop()
+		_bgm_player.stream = new_stream
+		if fade_time > 0.0:
+			_bgm_player.volume_db = -45.0
+			_bgm_player.play()
+			_fade_tween = create_tween()
+			_fade_tween.tween_property(_bgm_player, "volume_db", bgm_volume_db, fade_time) \
+				.set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+		else:
+			_bgm_player.volume_db = bgm_volume_db
+			_bgm_player.play()

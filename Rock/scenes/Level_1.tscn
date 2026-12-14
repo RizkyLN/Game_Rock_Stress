@@ -11,7 +11,6 @@
 [ext_resource type="PackedScene" uid="uid://0cc2ro0lltev" path="res://Rock/asset/object/stairs/stairs_centerLeft.tscn" id="10_hrukd"]
 [ext_resource type="PackedScene" uid="uid://cahegnxwjeorr" path="res://Rock/asset/object/stairs/stairs_centerRight.tscn" id="12_urwya"]
 [ext_resource type="PackedScene" uid="uid://b45rrjkciej1r" path="res://Rock/asset/object/stairs/stairs_centerRight_mossy.tscn" id="13_utii4"]
-[ext_resource type="PackedScene" path="res://Rock/asset/boss/test_shooter.tscn" id="14_gv6pw"]
 [ext_resource type="PackedScene" uid="uid://cdmy7hwka05ut" path="res://player.tscn" id="14_p0riw"]
 [ext_resource type="PackedScene" uid="uid://cl2ryrl6edswv" path="res://Rock/asset/object/trees/tree_1.tscn" id="15_hrukd"]
 [ext_resource type="PackedScene" uid="uid://q00b0waxsijc" path="res://Rock/asset/object/goal/goal_plaza.tscn" id="15_i7vyc"]
@@ -914,7 +913,7 @@ size = Vector2(64, 1500)
 [node name="Level1" type="Node2D" unique_id=1949784578]
 
 [node name="start_point" type="Marker2D" parent="." unique_id=1299916349]
-position = Vector2(-41, 558)
+position = Vector2(607, 621)
 
 [node name="world" type="Node2D" parent="." unique_id=1291146026]
 
@@ -1066,9 +1065,6 @@ position = Vector2(-160, 80)
 [node name="stairs_centerRight_mossy" parent="world/ground" unique_id=1026542347 instance=ExtResource("13_utii4")]
 position = Vector2(544, -336)
 
-[node name="TestShooter" parent="world/ground" unique_id=1394437962 instance=ExtResource("14_gv6pw")]
-position = Vector2(-243, 512)
-
 [node name="objects" type="Node2D" parent="world" unique_id=1357226341]
 y_sort_enabled = true
 metadata/_edit_lock_ = true
@@ -1076,7 +1072,6 @@ metadata/_edit_lock_ = true
 [node name="player" parent="world/objects" unique_id=1649727476 instance=ExtResource("14_p0riw")]
 position = Vector2(64, -48)
 walk_volume_db = -4.0
-god_mode = false
 
 [node name="GoddessStatue" parent="world/objects" unique_id=592240193 instance=ExtResource("26_hblf2")]
 position = Vector2(-360, -339)

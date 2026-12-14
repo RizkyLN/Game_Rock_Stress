@@ -15,6 +15,10 @@ const DUST_SHEET_PATH  := "res://Rock/asset/player/mc_dust_particle_sheet.png"
 const WALK_SFX_PATH    := "res://Rock/asset/audio/sfx/player/rock_walk.ogg"
 const RESPAWN_SFX_PATH := "res://Rock/asset/audio/sfx/player/rock_respawn.ogg"
 const DEAD_SFX_PATH    := "res://Rock/asset/audio/sfx/player/rock_dead.ogg"
+const EVADE_SFX_PATH         := "res://Rock/asset/audio/sfx/player/evade.ogg"
+const EVADE_CD_SFX_PATH      := "res://Rock/asset/audio/sfx/player/evade_cooldown.ogg"
+const COUNTER_CATCH_SFX_PATH := "res://Rock/asset/audio/sfx/player/counter_catch.ogg"
+const COUNTER_THROW_SFX_PATH := "res://Rock/asset/audio/sfx/player/counter_throw.ogg"
 const FRAME_SIZE := Vector2(96, 88)
 # Titik di dalam frame: dasar batu (kaki) dan pusat batu (batu berputar mengelilingi pusat ini)
 const FRAME_BASE := Vector2(48, 70)
@@ -57,6 +61,8 @@ const ZZZ_OFFSET := Vector2(54, 0)
 @export_range(-40.0, 12.0, 0.5, "suffix:dB") var walk_volume_db: float = 0.0
 @export_range(-40.0, 12.0, 0.5, "suffix:dB") var respawn_volume_db: float = 0.0
 @export_range(-40.0, 12.0, 0.5, "suffix:dB") var dead_volume_db: float = 0.0
+@export_range(-40.0, 12.0, 0.5, "suffix:dB") var evade_volume_db: float = 0.0
+@export_range(-40.0, 12.0, 0.5, "suffix:dB") var counter_volume_db: float = 0.0
 
 @export_group("Debug")
 ## Kebal dari semua jebakan (tidak bisa mati), tetap bisa menyentuh Goal
@@ -101,6 +107,10 @@ var _sleep_id := 0             # penanda supaya urutan tidur yang basi dibatalka
 var _walk_sfx: AudioStreamPlayer
 var _respawn_sfx: AudioStreamPlayer
 var _dead_sfx: AudioStreamPlayer
+var _evade_sfx: AudioStreamPlayer
+var _evade_cd_sfx: AudioStreamPlayer
+var _counter_catch_sfx: AudioStreamPlayer
+var _counter_throw_sfx: AudioStreamPlayer
 var _dust_particles: CPUParticles2D
 var _dirt_particles: CPUParticles2D
 var _is_moving := false
@@ -126,8 +136,13 @@ func _ready():
 	if _evade_dust:
 		_evade_dust.visible = false
 		_evade_dust.animation_finished.connect(func() -> void: _evade_dust.visible = false)
-	# Ambil posisi start_point sebagai titik awal
-	var start = get_tree().current_scene.find_child("start_point", true, false)
+	# Ambil posisi spawn khusus (misal pulang dari Tutorial Room) atau start_point
+	var start: Node = null
+	if GameFlow.next_spawn_marker != "":
+		start = get_tree().current_scene.find_child(GameFlow.next_spawn_marker, true, false)
+		GameFlow.next_spawn_marker = ""
+	if start == null:
+		start = get_tree().current_scene.find_child("start_point", true, false)
 	if start:
 		respawn_position = start.global_position
 	else:
@@ -144,7 +159,6 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 func _physics_process(delta):
-
 	if grace > 0.0:
 		grace -= delta
 	if _evade_cd > 0.0:
@@ -202,6 +216,9 @@ func _physics_process(delta):
 	if Input.is_action_just_pressed("evade") and _can_evade():
 		_start_evade(direction)
 		return
+	elif Input.is_action_just_pressed("evade") and has_evade() and _evade_cd > 0.0:
+		if _evade_cd_sfx and _evade_cd_sfx.stream and not _evade_cd_sfx.playing:
+			_evade_cd_sfx.play()
 	velocity = direction.normalized() * speed
 
 	# Di tangga, gerak ke samping ikut menggeser Rock naik atau turun
@@ -594,8 +611,21 @@ func _build_audio() -> void:
 	_dead_sfx.bus = sfx_bus
 	_dead_sfx.volume_db = dead_volume_db
 	add_child(_dead_sfx)
+	
+	_evade_sfx = _make_sfx("EvadeSfx", EVADE_SFX_PATH, sfx_bus, evade_volume_db)
+	_evade_cd_sfx = _make_sfx("EvadeCdSfx", EVADE_CD_SFX_PATH, sfx_bus, evade_volume_db - 4.0)
+	_counter_catch_sfx = _make_sfx("CounterCatchSfx", COUNTER_CATCH_SFX_PATH, sfx_bus, counter_volume_db)
+	_counter_throw_sfx = _make_sfx("CounterThrowSfx", COUNTER_THROW_SFX_PATH, sfx_bus, counter_volume_db)
 
-
+func _make_sfx(node_name: String, path: String, bus: StringName, vol_db: float) -> AudioStreamPlayer:
+	var p := AudioStreamPlayer.new()
+	p.name = node_name
+	if ResourceLoader.exists(path):
+		p.stream = load(path) as AudioStream
+	p.bus = bus
+	p.volume_db = vol_db
+	add_child(p)
+	return p
 func stop_walk_sfx() -> void:
 	_is_moving = false
 	if _walk_sfx and _walk_sfx.playing:
@@ -654,7 +684,8 @@ func _start_evade(direction: Vector2) -> void:
 	stop_walk_sfx()
 	_set_walk_particles(false)
 	sprite.play("evade")
-	# (nanti) tempat memasang SFX Evade
+	if _evade_sfx and _evade_sfx.stream:
+		_evade_sfx.play()
 	if _evade_dust:
 		_evade_dust.rotation = _evade_dir.angle()
 		_evade_dust.frame = 0
@@ -700,6 +731,8 @@ func start_counter(proj: Node) -> bool:
 	_set_walk_particles(false)
 	stop_walk_sfx()
 	sprite.play("catch")
+	if _counter_catch_sfx and _counter_catch_sfx.stream:
+		_counter_catch_sfx.play()
 	return true
 
 
@@ -716,6 +749,8 @@ func _run_counter(delta: float) -> void:
 	else:
 		if not _counter_released and _counter_timer <= throw_time - throw_release:
 			_counter_released = true
+			if _counter_throw_sfx and _counter_throw_sfx.stream:
+				_counter_throw_sfx.play()
 			if is_instance_valid(_counter_proj) and _counter_proj.has_method("throw_back"):
 				_counter_proj.throw_back()
 		if _counter_timer <= 0.0:

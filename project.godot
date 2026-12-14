@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="Rock"
-run/main_scene="uid://dlw12d0sel3m7"
+run/main_scene="uid://c4knpbdbuy7x4"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 config/icon="res://icon.svg"
 

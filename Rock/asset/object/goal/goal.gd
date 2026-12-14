@@ -74,6 +74,8 @@ const TOUCH_BTN_PRESSED := preload("res://Rock/asset/ui/ui_kit_part2/toast/touch
 @export_group("Audio")
 @export_range(-40.0, 12.0, 0.5, "suffix:dB") var rune_volume_db: float = 0.0
 @export_range(-40.0, 12.0, 0.5, "suffix:dB") var scroll_vanish_volume_db: float = 0.0
+@export_range(-40.0, 12.0, 0.5, "suffix:dB") var scroll_charge_volume_db: float = -2.0
+@export_range(-40.0, 12.0, 0.5, "suffix:dB") var scroll_absorb_volume_db: float = 0.0
 
 const RUNE_SFX_PATHS := [
 	"res://Rock/asset/audio/sfx/objects/rune_goal/forceField_000.ogg",
@@ -83,12 +85,16 @@ const RUNE_SFX_PATHS := [
 	"res://Rock/asset/audio/sfx/objects/rune_goal/forceField_004.ogg",
 ]
 const SCROLL_VANISH_SFX_PATH := "res://Rock/asset/audio/sfx/objects/scroll/Scroll Disappear.ogg"
+const SCROLL_CHARGE_SFX_PATH := "res://Rock/asset/audio/sfx/objects/scroll/scroll_charge_loop.ogg"
+const SCROLL_ABSORB_SFX_PATH := "res://Rock/asset/audio/sfx/objects/scroll/scroll_absorb.ogg"
 
 var _reached := false
 var _glows: Array[Sprite2D] = []
 var _scroll: AnimatedSprite2D
 var _rune_streams: Array[AudioStream] = []
 var _scroll_vanish_stream: AudioStream
+var _charge_sfx: AudioStreamPlayer
+var _absorb_stream: AudioStream
 var _prompt: AnimatedSprite2D
 var _hold_ring: AnimatedSprite2D
 var _hold_progress := 0.0
@@ -137,6 +143,15 @@ func _ready() -> void:
 		if stream:
 			_rune_streams.append(stream)
 	_scroll_vanish_stream = load(SCROLL_VANISH_SFX_PATH) as AudioStream
+	if ResourceLoader.exists(SCROLL_ABSORB_SFX_PATH):
+		_absorb_stream = load(SCROLL_ABSORB_SFX_PATH) as AudioStream
+	if ResourceLoader.exists(SCROLL_CHARGE_SFX_PATH):
+		_charge_sfx = AudioStreamPlayer.new()
+		_charge_sfx.name = "ScrollChargeSfx"
+		_charge_sfx.stream = load(SCROLL_CHARGE_SFX_PATH) as AudioStream
+		_charge_sfx.bus = &"SFX" if AudioServer.get_bus_index("SFX") != -1 else &"Master"
+		_charge_sfx.volume_db = scroll_charge_volume_db
+		add_child(_charge_sfx)
 
 
 func _apply_radius() -> void:
@@ -220,12 +235,22 @@ func _wait_for_reading() -> void:
 	while _hold_progress < 1.0:
 		await get_tree().process_frame
 		var step := get_process_delta_time() / maxf(hold_time, 0.05)
-		if Input.is_action_pressed("interact"):
+		var holding := Input.is_action_pressed("interact")
+		if holding:
 			_hold_progress += step
 		else:
 			_hold_progress -= step * hold_release_speed
 		_hold_progress = clampf(_hold_progress, 0.0, 1.0)
 		_update_hold_visual()
+		if _charge_sfx:
+			if holding and _hold_progress < 1.0:
+				_charge_sfx.pitch_scale = lerpf(0.85, 1.35, _hold_progress)
+				if not _charge_sfx.playing:
+					_charge_sfx.play()
+			elif _charge_sfx.playing:
+				_charge_sfx.stop()
+	if _charge_sfx and _charge_sfx.playing:
+		_charge_sfx.stop()
 	_hide_prompt()
 
 func _show_prompt() -> void:
@@ -392,6 +417,7 @@ func _input(event: InputEvent) -> void:
 			get_viewport().set_input_as_handled()
 
 func _play_absorb_burst() -> void:
+	_play_absorb_sfx()
 	if _hold_ring:
 		_hold_ring.visible = false
 	if _absorb_burst == null:
@@ -399,6 +425,24 @@ func _play_absorb_burst() -> void:
 	_absorb_burst.visible = true
 	_absorb_burst.frame = 0
 	_absorb_burst.play(&"burst")
+
+
+func _play_absorb_sfx() -> void:
+	if _absorb_stream == null or not is_inside_tree():
+		return
+	var p := AudioStreamPlayer.new()
+	p.name = "ScrollAbsorbSfx"
+	p.stream = _absorb_stream
+	p.bus = &"SFX" if AudioServer.get_bus_index("SFX") != -1 else &"Master"
+	p.volume_db = scroll_absorb_volume_db
+	p.process_mode = Node.PROCESS_MODE_ALWAYS
+	add_child(p)
+	p.play()
+	var tw: Tween = p.create_tween()
+	tw.set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
+	tw.tween_interval(1.3)
+	tw.tween_property(p, "volume_db", -45.0, 1.0).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+	tw.tween_callback(p.queue_free)
 
 
 func _wait_absorb_burst() -> void:

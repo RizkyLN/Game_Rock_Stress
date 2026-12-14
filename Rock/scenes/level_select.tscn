@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://crlwh8w4r6ptx" path="res://Rock/scenes/level_select.gd" id="1_script"]
 [ext_resource type="Texture2D" uid="uid://bfwxor171to3k" path="res://Rock/asset/tiles/TX Tileset Grass.png" id="2_grass"]
+[ext_resource type="Texture2D" uid="uid://dwd6v7pwntmti" path="res://Rock/asset/ui/menu/level_select_bg.png" id="2_lxrm0"]
 [ext_resource type="FontFile" uid="uid://bm485s8n2717e" path="res://Rock/asset/ui/ui_kit/font/pixel_font_2x.fnt" id="3_font2x"]
 [ext_resource type="FontFile" uid="uid://ddveedvmnqjkb" path="res://Rock/asset/ui/ui_kit/font/pixel_font_1x.fnt" id="4_font1x"]
 [ext_resource type="Texture2D" uid="uid://bkk1lbxbhtafw" path="res://Rock/asset/ui/ui_kit_part2/levels_nostar/level1_normal.png" id="5_lvl1"]
@@ -105,7 +106,20 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 
+[node name="SelectArt" type="TextureRect" parent="Background" unique_id=1315208185]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_lxrm0")
+expand_mode = 1
+stretch_mode = 6
+
 [node name="Tiles" type="TextureRect" parent="Background" unique_id=1391733309]
+visible = false
 layout_mode = 1
 anchors_preset = -1
 anchor_right = 0.5
@@ -119,6 +133,7 @@ expand_mode = 1
 stretch_mode = 1
 
 [node name="Vignette" type="TextureRect" parent="Background" unique_id=345888160]
+modulate = Color(1, 1, 1, 0.6431373)
 texture_filter = 2
 layout_mode = 1
 anchors_preset = 15

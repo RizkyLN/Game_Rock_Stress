@@ -2,7 +2,10 @@
 
 [ext_resource type="Script" uid="uid://bkqfu0alro8rq" path="res://Rock/scenes/main_menu.gd" id="1_script"]
 [ext_resource type="Texture2D" uid="uid://bfwxor171to3k" path="res://Rock/asset/tiles/TX Tileset Grass.png" id="2_grass"]
+[ext_resource type="Texture2D" uid="uid://crm7r1gl8mxso" path="res://Rock/asset/ui/menu/menu_bg.png" id="2_u0553"]
+[ext_resource type="Texture2D" uid="uid://dr6gc8oy7kucp" path="res://Rock/asset/ui/menu/menu_mist.png" id="3_42cbr"]
 [ext_resource type="Texture2D" uid="uid://dff6k41p64cii" path="res://Rock/asset/player/mc_anim/mc_idle_sheet.png" id="3_rock"]
+[ext_resource type="Script" uid="uid://6he4plpdiqy2" path="res://Rock/scenes/menu_mist.gd" id="4_42cbr"]
 [ext_resource type="Texture2D" uid="uid://b8r804frbj8l4" path="res://Rock/asset/ui/ui_kit/title/title_rock.png" id="4_title"]
 [ext_resource type="Texture2D" uid="uid://choprcof23nlw" path="res://Rock/asset/ui/ui_kit/buttons_labeled/btn_play_normal.png" id="5_play_n"]
 [ext_resource type="Texture2D" uid="uid://diwix7yksak2w" path="res://Rock/asset/ui/ui_kit/buttons_labeled/btn_play_hover.png" id="6_play_h"]
@@ -145,7 +148,31 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 
+[node name="MenuArt" type="TextureRect" parent="Background" unique_id=455917273]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_u0553")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Mist" type="TextureRect" parent="Background" unique_id=1142836444]
+texture_filter = 1
+layout_mode = 0
+offset_top = 380.0
+offset_right = 2560.0
+offset_bottom = 604.0
+mouse_filter = 2
+texture = ExtResource("3_42cbr")
+stretch_mode = 1
+script = ExtResource("4_42cbr")
+
 [node name="Tiles" type="TextureRect" parent="Background" unique_id=1051817665]
+visible = false
 layout_mode = 1
 anchors_preset = -1
 anchor_right = 0.5

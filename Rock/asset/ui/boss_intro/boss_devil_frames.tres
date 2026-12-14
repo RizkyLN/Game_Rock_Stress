@@ -1,0 +1,53 @@
+[gd_resource type="SpriteFrames" format=3 uid="uid://dmb2fjjm78ukq"]
+
+[ext_resource type="Texture2D" uid="uid://b8048bolyqk03" path="res://Rock/asset/ui/boss_intro/boss_devil_icon_sheet.png" id="1_rtau8"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qskxf"]
+atlas = ExtResource("1_rtau8")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vtagq"]
+atlas = ExtResource("1_rtau8")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8j4xf"]
+atlas = ExtResource("1_rtau8")
+region = Rect2(128, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_s5o4d"]
+atlas = ExtResource("1_rtau8")
+region = Rect2(192, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xerr5"]
+atlas = ExtResource("1_rtau8")
+region = Rect2(256, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_q7bq8"]
+atlas = ExtResource("1_rtau8")
+region = Rect2(320, 0, 64, 64)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qskxf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vtagq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8j4xf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_s5o4d")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xerr5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_q7bq8")
+}],
+"loop": 1,
+"name": &"pulse",
+"speed": 10.0
+}]

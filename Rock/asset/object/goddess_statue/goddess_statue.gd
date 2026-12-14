@@ -5,6 +5,7 @@ extends Node2D
 ## dan pop-up dialog tema Goddess. Origin node = kaki patung (cocok untuk Y-Sort).
 
 const STATUE_TEX_PATH := "res://Rock/asset/ui/ui_kit_dialog/fx/statue_original.png"
+const GameFlow := preload("res://Rock/scenes/game_flow.gd")
 const AURA_SHEET_PATH := "res://Rock/asset/ui/ui_kit_dialog/fx/statue_aura_sheet.png"
 const PROMPT_SHEET_PATH := "res://Rock/asset/ui/ui_kit_dialog/interact/prompt_key_interact_sheet.png"
 
@@ -25,6 +26,11 @@ const PROMPT_ANCHOR := Vector2(48, 33)
 @export var allow_skip: bool = true
 ## Jika true, game dijeda saat membaca pesan Goddess
 @export var pause_during_dialog: bool = true
+## Jika true, setelah dialog selesai muncul pilihan untuk masuk ke Tutorial Room
+@export var offer_tutorial: bool = false
+@export var tutorial_choice_question: String = "MASUK KE AREA LATIHAN?"
+@export var tutorial_choice_yes: String = "YA, LATIHAN"
+@export var tutorial_choice_no: String = "NANTI SAJA"
 
 @export_group("Visual & Interaksi")
 ## Tampilkan efek cahaya aura di sekitar patung
@@ -60,6 +66,7 @@ const PROMPT_ANCHOR := Vector2(48, 33)
 
 var _player_in_range: Node2D = null
 var _dialog: DialogBox
+var _choice_popup: ChoicePopup
 var _touch_pressed: bool = false
 var _touch_finger: int = -1
 
@@ -262,5 +269,25 @@ func _open_goddess_dialog() -> void:
 
 
 func _on_dialog_finished() -> void:
+	if offer_tutorial:
+		_open_tutorial_choice()
+		return
+	if is_instance_valid(_player_in_range):
+		_show_prompt()
+
+
+func _open_tutorial_choice() -> void:
+	if _choice_popup == null or not is_instance_valid(_choice_popup):
+		_choice_popup = ChoicePopup.create()
+		_choice_popup.name = "TutorialChoicePopup"
+		add_child(_choice_popup)
+		_choice_popup.chosen.connect(_on_tutorial_choice_picked)
+	_choice_popup.open_choice(tutorial_choice_question, tutorial_choice_yes, tutorial_choice_no)
+
+
+func _on_tutorial_choice_picked(accepted: bool) -> void:
+	if accepted:
+		GameFlow.go_tutorial_room(get_tree())
+		return
 	if is_instance_valid(_player_in_range):
 		_show_prompt()

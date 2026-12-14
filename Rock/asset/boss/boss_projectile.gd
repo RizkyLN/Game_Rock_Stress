@@ -12,6 +12,9 @@ extends Area2D
 ## Jarak ke titik kena pengirim yang dianggap mengenai (piksel)
 @export var hit_radius := 20.0
 
+const COUNTER_HIT_SFX_PATH := "res://Rock/asset/audio/sfx/boss/counter_hit_boss.ogg"
+@export_range(-40.0, 12.0, 0.5, "suffix:dB") var hit_volume_db: float = 0.0
+
 enum State { FLYING, HELD, RETURNING, DONE }
 
 var direction := Vector2.RIGHT      # diisi oleh penembak sebelum add_child
@@ -100,9 +103,26 @@ func _return_fly(delta: float) -> void:
 
 
 func _hit_shooter() -> void:
+	_play_hit_sfx()
 	if is_instance_valid(shooter) and shooter.has_method("on_counter_hit"):
 		shooter.on_counter_hit()
 	_pop()
+
+
+func _play_hit_sfx() -> void:
+	if not ResourceLoader.exists(COUNTER_HIT_SFX_PATH):
+		return
+	var host: Node = get_parent()
+	if host == null:
+		return
+	var p := AudioStreamPlayer2D.new()
+	p.stream = load(COUNTER_HIT_SFX_PATH) as AudioStream
+	p.bus = &"SFX" if AudioServer.get_bus_index("SFX") != -1 else &"Master"
+	p.volume_db = hit_volume_db
+	p.global_position = global_position
+	p.finished.connect(p.queue_free)
+	host.add_child(p)
+	p.play()
 
 
 func _pop() -> void:

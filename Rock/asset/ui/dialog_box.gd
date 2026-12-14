@@ -15,6 +15,7 @@ const KIT_DIALOG := "res://Rock/asset/ui/ui_kit_dialog/dialog/"
 const KIT_PORTRAIT := "res://Rock/asset/ui/ui_kit_dialog/portraits/"
 const FONT_PATH := "res://Rock/asset/ui/ui_kit/font/pixel_font_1x.fnt"
 const CLICK_SFX_PATH := "res://Rock/asset/audio/sfx/ui/UI Click.ogg"
+const BLIP_SFX_PATH := "res://Rock/asset/audio/sfx/ui/dialog_blip.ogg"
 
 const BOX_SIZE := Vector2(440, 76)
 const PORTRAIT_FRAME_POS := Vector2(10, 10)
@@ -39,6 +40,7 @@ var _dots_box: HBoxContainer
 var _next_arrow: AnimatedSprite2D
 var _skip_btn: TextureButton
 var _sfx: AudioStreamPlayer
+var _blip_sfx: AudioStreamPlayer
 
 var _pages: Array[String] = []
 var _page_idx: int = 0
@@ -93,6 +95,19 @@ func _build_sfx() -> void:
 	_sfx.bus = &"SFX" if AudioServer.get_bus_index("SFX") != -1 else &"Master"
 	_sfx.volume_db = -4.0
 	add_child(_sfx)
+
+	_blip_sfx = AudioStreamPlayer.new()
+	if ResourceLoader.exists(BLIP_SFX_PATH):
+		_blip_sfx.stream = load(BLIP_SFX_PATH) as AudioStream
+	_blip_sfx.bus = &"SFX" if AudioServer.get_bus_index("SFX") != -1 else &"Master"
+	_blip_sfx.volume_db = -8.0
+	_blip_sfx.process_mode = Node.PROCESS_MODE_ALWAYS
+	add_child(_blip_sfx)
+
+
+func _stop_blip() -> void:
+	if _blip_sfx and _blip_sfx.playing:
+		_blip_sfx.stop()
 
 
 func _build_ui() -> void:
@@ -227,6 +242,7 @@ func close_dialog() -> void:
 		return
 	_is_open = false
 	_typing = false
+	_stop_blip()
 	_root.visible = false
 	if _pause_game:
 		get_tree().paused = false
@@ -311,6 +327,8 @@ func _start_page(idx: int) -> void:
 	_typing = true
 	_next_arrow.visible = false
 	_update_dots()
+	if _blip_sfx and _blip_sfx.stream:
+		_blip_sfx.play()
 	page_changed.emit(idx)
 
 
@@ -322,7 +340,10 @@ func _process(delta: float) -> void:
 	_text_label.visible_characters = mini(int(_char_progress), total)
 	if _text_label.visible_characters >= total:
 		_typing = false
+		_stop_blip()
 		_next_arrow.visible = true
+	elif _blip_sfx and _blip_sfx.stream and not _blip_sfx.playing:
+		_blip_sfx.play()
 
 
 func _input(event: InputEvent) -> void:
@@ -347,6 +368,7 @@ func _advance_or_finish() -> void:
 	_play_click()
 	if _typing:
 		_typing = false
+		_stop_blip()
 		_text_label.visible_characters = -1
 		_next_arrow.visible = true
 		return

@@ -6,6 +6,7 @@ const MENU_SCENE := "res://Rock/scenes/main_menu.tscn"
 const LEVEL_SELECT_SCENE := "res://Rock/scenes/level_select.tscn"
 const LOADING_SCENE := "res://Rock/scenes/loading_screen.tscn"
 const GAME_SCENE := "res://main.tscn"
+const TUTORIAL_ROOM_SCENE := "res://Rock/scenes/Tutorial_Room.tscn"
 const SAVE_PATH := "user://progress.cfg"
 
 ## Nomor level -> file scene level. Kartu Level 2 terkunci sampai file Level_2.tscn ada.
@@ -19,6 +20,10 @@ static var current_level := 1
 static var card_start_pos := Vector2.ZERO   # <-- tambahkan di baris ini
 ## Kekuatan yang baru didapat pada sesi ini (dipakai popup). Kosong kalau tidak ada.
 static var new_power: String = ""
+## Override scene level sementara yang dimuat di dalam main.tscn (misal Tutorial_Room)
+static var next_scene_override: String = ""
+## Nama Marker2D spawn khusus setelah pindah scene (misal "after_tutorial_point")
+static var next_spawn_marker: String = ""
 
 static func level_exists(n: int) -> bool:
 	return LEVELS.has(n) and ResourceLoader.exists(LEVELS[n])
@@ -69,7 +74,15 @@ static func has_power(power_name: String) -> bool:
 ## Hitung bintang berdasarkan jumlah kematian.
 ## ── UBAH KONDISI DI SINI ──
 ## Lokasi: res://Rock/scenes/game_flow.gd  fungsi calculate_stars()
-static func calculate_stars(deaths: int) -> int:
+static func calculate_stars(deaths: int, level: int = -1) -> int:
+	var lvl: int = current_level if level < 0 else level
+	if lvl == 2:
+		if deaths <= 13:
+			return 3    # maksimal 13 mati = 3 bintang
+		elif deaths <= 18:
+			return 2    # maksimal 18 mati = 2 bintang
+		else:
+			return 1
 	if deaths < 7:
 		return 3    # kurang dari 7 mati = 3 bintang
 	elif deaths < 12:
@@ -98,5 +111,22 @@ static func go_menu(tree: SceneTree) -> void:
 
 
 static func go_level_select(tree: SceneTree) -> void:
+	next_scene_override = ""
+	next_spawn_marker = ""
 	tree.paused = false
 	tree.change_scene_to_file(LEVEL_SELECT_SCENE)
+
+
+static func go_tutorial_room(tree: SceneTree) -> void:
+	next_scene_override = TUTORIAL_ROOM_SCENE
+	next_spawn_marker = ""
+	tree.paused = false
+	tree.change_scene_to_file(GAME_SCENE)
+
+
+static func return_from_tutorial(tree: SceneTree, marker_name: String = "after_tutorial_point") -> void:
+	current_level = 2
+	next_scene_override = ""
+	next_spawn_marker = marker_name
+	tree.paused = false
+	tree.change_scene_to_file(GAME_SCENE)

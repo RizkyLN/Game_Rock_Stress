@@ -179,7 +179,6 @@ animations = [{
 
 [node name="player" type="CharacterBody2D" unique_id=1649727476]
 script = ExtResource("1_onrkg")
-god_mode = true
 
 [node name="EarthCycleOrbit" type="AnimatedSprite2D" parent="." unique_id=46150817]
 position = Vector2(-1, 13)
@@ -206,13 +205,14 @@ texture = ExtResource("2_i3pqv")
 metadata/_edit_lock_ = true
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1914009085]
-zoom = Vector2(3, 3)
+zoom = Vector2(2.5, 2.5)
 metadata/_edit_lock_ = true
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="." unique_id=1813225215]
 polygon = PackedVector2Array(13, 0, 13, 2, 11, 3, 11, 8, 9, 9, 6, 10, 2, 10, 1, 8, -4, 7, -9, 5, -12, 6, -13, 5, -15, 4, -15, 2, -14, -1, -12, -2, 8, -2, 12, -2)
 
 [node name="EvadeDust" type="AnimatedSprite2D" parent="." unique_id=1906860205]
+visible = false
 texture_filter = 1
 position = Vector2(-2, 8)
 scale = Vector2(0.6, 0.6)

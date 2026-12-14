@@ -1,0 +1,164 @@
+[gd_scene format=3 uid="uid://bfpmyx123td8t"]
+
+[ext_resource type="FontFile" uid="uid://ddveedvmnqjkb" path="res://Rock/asset/ui/ui_kit/font/pixel_font_1x.fnt" id="1_85l4o"]
+[ext_resource type="Texture2D" uid="uid://b8048bolyqk03" path="res://Rock/asset/ui/boss_intro/boss_devil_icon_sheet.png" id="1_f7lr3"]
+[ext_resource type="Script" uid="uid://dcnlh4brbpo0s" path="res://Rock/asset/ui/boss_hp_bar/boss_hp_bar.gd" id="1_k11q3"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_85l4o"]
+atlas = ExtResource("1_f7lr3")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_k11q3"]
+atlas = ExtResource("1_f7lr3")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_inv2i"]
+atlas = ExtResource("1_f7lr3")
+region = Rect2(128, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_v37jj"]
+atlas = ExtResource("1_f7lr3")
+region = Rect2(192, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_uu4i0"]
+atlas = ExtResource("1_f7lr3")
+region = Rect2(256, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_11bh8"]
+atlas = ExtResource("1_f7lr3")
+region = Rect2(320, 0, 64, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_kdx76"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_85l4o")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_k11q3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_inv2i")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_v37jj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_uu4i0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_11bh8")
+}],
+"loop": 1,
+"name": &"hp_animation",
+"speed": 8.0
+}]
+
+[node name="boss_hp_bar" type="CanvasLayer" unique_id=1621650242]
+layer = 9
+script = ExtResource("1_k11q3")
+
+[node name="Root" type="Control" parent="." unique_id=1729628763]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="BarWrap" type="Control" parent="Root" unique_id=1427726197]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -300.0
+offset_top = 18.0
+offset_right = 300.0
+offset_bottom = 86.0
+grow_horizontal = 2
+mouse_filter = 2
+
+[node name="FrameBorder" type="ColorRect" parent="Root/BarWrap" unique_id=440699361]
+layout_mode = 0
+offset_left = 60.0
+offset_top = 26.0
+offset_right = 594.0
+offset_bottom = 54.0
+mouse_filter = 2
+color = Color(0.078431375, 0.03137255, 0.043137256, 1)
+
+[node name="BarBg" type="ColorRect" parent="Root/BarWrap" unique_id=2073285443]
+layout_mode = 0
+offset_left = 64.0
+offset_top = 30.0
+offset_right = 590.0
+offset_bottom = 50.0
+mouse_filter = 2
+color = Color(0.16470589, 0.07058824, 0.09019608, 1)
+
+[node name="WhiteTrail" type="ColorRect" parent="Root/BarWrap" unique_id=1583358712]
+layout_mode = 0
+offset_left = 64.0
+offset_top = 30.0
+offset_right = 590.0
+offset_bottom = 50.0
+mouse_filter = 2
+
+[node name="HpFill" type="ColorRect" parent="Root/BarWrap" unique_id=1466640243]
+layout_mode = 0
+offset_left = 64.0
+offset_top = 30.0
+offset_right = 590.0
+offset_bottom = 50.0
+mouse_filter = 2
+color = Color(0.8509804, 0.14901961, 0.14901961, 1)
+
+[node name="FlashOverlay" type="ColorRect" parent="Root/BarWrap" unique_id=1481591172]
+visible = false
+layout_mode = 0
+offset_left = 64.0
+offset_top = 30.0
+offset_right = 590.0
+offset_bottom = 50.0
+mouse_filter = 2
+
+[node name="GlitchSlice1" type="ColorRect" parent="Root/BarWrap" unique_id=222585081]
+visible = false
+layout_mode = 0
+offset_left = 64.0
+offset_top = 32.0
+offset_right = 590.0
+offset_bottom = 38.0
+mouse_filter = 2
+
+[node name="GlitchSlice2" type="ColorRect" parent="Root/BarWrap" unique_id=105771942]
+visible = false
+layout_mode = 0
+offset_left = 64.0
+offset_top = 41.0
+offset_right = 590.0
+offset_bottom = 46.0
+mouse_filter = 2
+
+[node name="BossName" type="Label" parent="Root/BarWrap" unique_id=401637428]
+layout_mode = 0
+offset_left = 74.0
+offset_top = 2.0
+offset_right = 591.0
+offset_bottom = 25.75
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.96, 0.937, 0.878, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.85)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 2
+theme_override_fonts/font = ExtResource("1_85l4o")
+theme_override_font_sizes/font_size = 16
+text = "Ancient lineage of trees (ALOT)"
+
+[node name="DevilIcon" type="AnimatedSprite2D" parent="Root/BarWrap" unique_id=1813109584]
+texture_filter = 1
+position = Vector2(40, 34)
+sprite_frames = SubResource("SpriteFrames_kdx76")
+animation = &"hp_animation"
+frame_progress = 0.37564957
