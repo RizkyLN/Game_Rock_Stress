@@ -23,10 +23,11 @@ Game 2D top-down pixel art berbasis **Godot Engine 4.7** (*GL Compatibility*). P
   - Sistem dialog pixel art (`DialogBox`) tema **Guide** (tutorial awal Level 1) dan **Goddess** (patung Goddess dengan efek aura).
 - **Dukungan PC & Android**
   - Kontrol keyboard penuh untuk PC serta **Virtual Joystick** dan tombol sentuh di layar untuk Android/mobile.
-- **Level 2 & Pertarungan Bos** *(dalam pengembangan)*
-  - Level kedua (`Level_2.tscn`) dan pertarungan bos sedang disiapkan.
-  - Proyektil bos sudah masuk tahap pengujian, dan pemain kini punya tombol **Evade** (`Shift`) untuk menghindar.
-  - Layar Level Select kini punya tombol kembali (back button).
+- **Level 2 & Pertarungan Bos**
+  - Level kedua (`Level_2.tscn`) dilengkapi pertarungan bos yang sudah terintegrasi, termasuk proyektil bos.
+  - Pemain punya tombol **Evade** (`Shift` di PC, tombol Evade di layar untuk mobile) untuk menghindar.
+  - Dilengkapi tutorial room, SFX, BGM, dan background menu.
+  - Layar Level Select punya tombol kembali (back button).
 
 ---
 
